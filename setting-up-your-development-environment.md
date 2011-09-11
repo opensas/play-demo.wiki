@@ -157,10 +157,4 @@ sas@sas-box:~$ echo $JDK_HOME
 /home/sas/devel/jdk
 ```
 
-that's it, you can now go to [[Step 0 - create an empty project]] to create your first play application.
-
-
-
-
-
-
+that's it, now you can go to [[Step 0 - create an empty project]] to create your first play application.
