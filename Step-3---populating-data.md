@@ -70,8 +70,6 @@ run _play eclipsify_ again in order to include the new module in the eclipse pro
 
 > Pay attention to play's warning: _However, it's often better to delete and re-import the project into your workspace since eclipse keeps dirty caches..._
 
-After running eclipsify again, 
-
 And now we'll create CRUD's controllers. By convention, CRUD's controllers will be named just like the models it relates to, with an "s".
 
 app/controllers/Events.java
