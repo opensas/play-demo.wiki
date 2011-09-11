@@ -1,6 +1,6 @@
 # Step 4 - styling
 
-_Purpose: in this step we will give our little application a facelift. For that purpose we will use the recently released [twitter bootstrap](http://twitter.github.com/bootstrap/).
+_Purpose: in this step we will give our little application a facelift. For that purpose we will use the recently released [twitter bootstrap](http://twitter.github.com/bootstrap/)._
 
 Note: you can get the sources of this step with the following commands
 
@@ -91,7 +91,7 @@ modify list.html template to use new styles
 </section>
 ```
 
-## Create a topbar partials
+## Create topbar and footer partials
 
 create the file app/views/partials/topbar.html
 
