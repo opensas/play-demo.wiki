@@ -115,7 +115,7 @@ controllers.Application
 
     public static void save(@Valid Event event) {
     	if (validation.hasErrors()) {
-    		render("@form", event);
+    	    render("@form", event);
     	}
     	event.save();
     	flash.success("event successfully saved!");
@@ -156,6 +156,9 @@ views/Application/form.html
 
 #{/form}
 ```
+
+> Pay attention to the names of each input. Play automatically binds each value posted within the http message, with the corresponding property of the Event model based on it's name. Moreover, in the case of an update, it detects the _event.id_ input, loads the Event from database, and updates it with the values posted.
+
 finally we need to add a link to edit an event in list template
 
 views/Application/list.html
@@ -213,4 +216,21 @@ and now, in the controller, we will pass the list of EventTypes to build the com
         [...]
 ```
 
-Now you can move on to [[Step 6 - styling_form]]
+You'll see that it's working, but there's a better solution. In order no to duplicate code, we can use an _interceptor_ to add the list of event types to every request. Just add a private static method annotated with the _@Before_ annotation and play will execute it before any action on that controller.
+
+controllers.Application
+
+```
+[...]
+	@SuppressWarnings("unused")
+	@Before
+	private static void loadEventTypes() {
+		renderArgs.put("types", EventType.find("order by name").fetch());
+	}
+```
+
+> Be sure to use _play.mvc.Before_ annotation and not the one from org.junit
+
+Now we have a fully functional CRUD page that allows us to list, create, update and deleted events.
+
+Move on to [[Step 6 - styling_form]] to make our page look a bit better.
