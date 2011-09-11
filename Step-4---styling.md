@@ -14,7 +14,7 @@ git checkout origin/04-styling
 
 Download twitter's bootstrap from [https://github.com/twitter/bootstrap](https://github.com/twitter/bootstrap), unzip it and copy bootstrap-1.2.0.css to /public/stylesheet folder.
 
-Then copy play-logo.png and delete.jpg to /public/images folder.
+Then copy [play-logo.png](https://github.com/opensas/play-demo/blob/05-actions/public/images/play-logo.png), [grid-18x.png](https://github.com/opensas/play-demo/blob/05-actions/public/images/grid-18px.png) and [delete.jpg](https://github.com/opensas/play-demo/blob/05-actions/public/images/delete.jpg) to /public/images folder.
 
 ## Style list.html template
 
