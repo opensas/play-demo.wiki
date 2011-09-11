@@ -30,7 +30,7 @@ select * from event;
 
 then hit ctrl-enter to execute
 
-no go back to [localhost:9000](http://localhost:9000), hit refresh and you'll see the two events
+now go back to [localhost:9000](http://localhost:9000), hit refresh and you'll see the two events
 
 ## Query and update data using crud module
 
