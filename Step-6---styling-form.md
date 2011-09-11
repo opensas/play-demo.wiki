@@ -208,7 +208,7 @@ views/tags/input.html
 
 As you can see, most part of the code just initializes values and provides sensitives defaults
 
-Now modifiy form.html to use our new tag.
+Now modifiy form.html to use our new tag. 
 
 views/Application/form.html
 
@@ -267,6 +267,38 @@ views/Application/form.html
 </section>
 ```
 
+## Final touches
 
+We will also show the success message that comes from save action, in case the event was successfully saved.
+
+views/Application/list.html
+
+```
+[...]
+<div class="page-header">
+    <h1>Events</h1>
+</div>
+
+#{if flash.success}
+    <div class="alert-message success">
+        <a class="close" href="#">&times;</a>
+        <p>${flash.success}</p>
+    </div>
+#{/if}
+[...]
+```
+
+And a little javascript to close the success and error message box. At the end of the main template add:
+
+views/main.html
+
+```
+[...]
+<script type="text/javascript">
+    $('a.close').click( function() {
+        $(this).parent().fadeOut(1000);
+    })
+</script>
+```
 
 Move on to [[Step 6 - styling_form]] to make our page look a bit better.
