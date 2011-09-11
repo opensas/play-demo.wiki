@@ -370,4 +370,4 @@ views/Application/form.html
 [...]
 ```
 
-Move on to [[Step 7 - ajaxed_countdown]].
+Our crud page form is ready, now you can move on to [[Step 7 - ajaxed_countdown]].
