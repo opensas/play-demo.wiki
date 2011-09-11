@@ -95,6 +95,91 @@ Our function would be like this
 </script>
 ```
 
+## Edit and Save actions
+
+Now we will develop two actions, one is in charge of setting up the form to create or update an event, and the other will save the information to the database.
+
+controllers.Application
+
+```
+[...]
+    public static void form(Long id) {
+    	final Event event;
+    	if (id==null) {
+    		event = new Event();
+    	} else {
+    		event = Event.findById(id);
+    	}
+    	render(event);
+    }
+
+    public static void save(@Valid Event event) {
+    	if (validation.hasErrors()) {
+    		render("@form", event);
+    	}
+    	event.save();
+    	flash.success("event successfully saved!");
+    	list();
+    }
+[...]
+```
+Now we will create the template for the form action
+
+views/Application/form.html
+
+```
+#{extends 'main.html' /}
+#{set title:'Events' /}
+
+#{ifErrors}
+<p>errors found!</p>
+#{/ifErrors}
+
+#{form @save()}
+
+	<input type="hidden" name="event.id" value="${event.id}" />
+	
+	name: <input name="event.name" value="${event.name}" /> <br />
+	<span>#{error 'event.name' /}</span><br /><br />
+	
+	type: <input name="event.type.id" value="${event.type?.id}" /> <br />
+	<span>#{error 'event.type' /}</span><br /><br />
+	
+	place: <input name="event.place" value="${event.place}" /> <br />
+	<span>#{error 'event.place' /}</span><br /><br />
+	
+	date: <input name="event.date" value="${event.date?.format('MM-dd-yyyy HH:mm')}" /> <br />
+	<span>#{error 'event.date' /}</span><br /><br />
+	
+	<br />
+	<input type="submit" value="Save changes" /> or #{a @list()}cancel#{/a}
+
+#{/form}
+```
+finally we need to add a link to edit an event in list template
+
+views/Application/list.html
+
+```
+[...]
+        <tr id="row_${event.id}">
+            <td>${event.id}</td>
+            <td>#{a @form(event.id)}${event.name}#{/a}</td>
+            <td>${event.type.name}</td>
+            <td>${event.place}</td>
+[...]
+```
+
+and a button to create a new one
+
+```
+[...]
+<div class="list-actions">
+    #{a @form(), class:'btn primary'}new event#{/a}
+    #{a @loadFromYamlFile(), class:'btn'}load from yaml#{/a}
+</div>
+[...]
+```
 
 
 Now you can move on to [[Step 6 - styling_form]]
