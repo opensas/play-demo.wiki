@@ -2,6 +2,16 @@
 
 _Purpose: show live editing capabilities of play -just fix the bug and reload- and developer friendly error reports._
 
+Note: you can get the sources of this step with the following commands
+
+```
+cd ~/devel/apps
+git clone git@github.com:opensas/play-demo.git
+git checkout origin/01-my_first_controller
+```
+
+***
+
 ## Edit Application.index.html template
 
 Go to app root folder, and, if it's not already started, start your app.
