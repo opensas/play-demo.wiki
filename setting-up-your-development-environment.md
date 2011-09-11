@@ -44,8 +44,8 @@ ln -s jdk/jre/ jre
 then edit you _.profile_ file adding the following lines at the end of the file
 
 ```
-JAVA_HOME="$HOME/devel/jre"
-JDK_HOME="$HOME/devel/jdk"
+export JAVA_HOME="$HOME/devel/jre"
+export JDK_HOME="$HOME/devel/jdk"
 
 PATH="$JAVA_HOME/bin:$PATH"
 ```
