@@ -12,5 +12,5 @@ Moreover, the demo has been organized in several steps, each with it's own githu
 * Install play framework.
 * Setting up your development environment
 
-## Step 0 - create an empty project - [00-empty_project](https://github.com/opensas/play-demo/tree/00-empty_project)
-
+***
+[[Step 0 - create an empty project]]
