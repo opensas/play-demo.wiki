@@ -159,6 +159,18 @@ controllers.Application
     }
 ```
 
+Will add a method to the Event model to tell us the time remaining for the event
+
+models.Event
+
+```
+[...]
+	public String countDown() {
+		return DateHelper.dateDiff(new Date(), date);
+	}
+[...]
+```
+
 and we'll also create a template for this partial
 
 views/Application/nextEvent.html
@@ -174,6 +186,9 @@ views/Application/nextEvent.html
 #{/else}
 </p>
 ```
+
+You can test it navigating to [http://localhost:9000/application/nextEvent](http://localhost:9000/application/nextEvent). If there are no events in sight, change any event's time to a future date and try again.
+
 
 
 Our crud page form is ready, now you can move on to [[Step 7 - ajaxed_countdown]].
