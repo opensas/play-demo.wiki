@@ -21,6 +21,7 @@ Then copy play-logo.png and delete.jpg to /public/images folder.
 Now edit views/main.html template to include twitter's bootstrap files
 
 views/main.html
+
 ```
 <!DOCTYPE html>
 
