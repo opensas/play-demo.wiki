@@ -313,6 +313,40 @@ Unzip the jqueryui custom file, and copy the theme folder to /public/stylesheet.
 
 Next update the main.html file to include all the needed files, like this
 
+views/maint.html
+
+```
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <title>#{get 'title' /}</title>
+        <meta charset="${_response_encoding}">
+        <link href="@{'/public/stylesheets/bootstrap-1.2.0.css'}" rel="stylesheet">
+        <link rel="stylesheet" href="@{'/public/stylesheets/main.css'}" media="screen" >
+        <link href="@{'/public/stylesheets/jquery-ui-timepicker-addon.css'}" rel="stylesheet">
+        <link href="@{'/public/stylesheets/redmond/jquery-ui-1.8.16.custom.css'}" rel="stylesheet">
+        #{get 'moreStyles' /}
+        <link rel="shortcut icon" type="image/png" href="@{'/public/images/favicon.png'}">
+        <script src="@{'/public/javascripts/jquery-1.6.3.min.js'}" type="text/javascript" charset="${_response_encoding}"></script>
+        <script src="@{'/public/javascripts/jquery.tablesorter.min.js'}"></script>
+        <script src="@{'/public/javascripts/jquery-ui-1.8.16.custom.min.js'}"></script>
+        <script src="@{'/public/javascripts/jquery-ui-timepicker-addon.js'}"></script>
+        #{get 'moreScripts' /}
+    </head>
+    <body>
+        #{include 'partials/topbar.html' /}
+        <div class="container">    
+            #{doLayout /}
+        </div> <!-- /container -->
+        #{include 'partials/footer.html' /}
+    </body>
+</html>
+<script type="text/javascript">
+    $('a.close').click( function() {
+        $(this).parent().fadeOut(1000);
+    })
+</script>
 ```
 
 finally, add the following code at the end of form template
