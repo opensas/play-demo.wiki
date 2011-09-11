@@ -301,4 +301,39 @@ views/main.html
 </script>
 ```
 
-Move on to [[Step 6 - styling_form]] to make our page look a bit better.
+## Adding a timepicker
+
+Go ahead and [download](http://trentrichardson.com/examples/timepicker/) Trent Richardson's time picker jquery plugin, and place it in public/javascripts.
+
+You might also need to download some localization file for [date picker](http://jquery-ui.googlecode.com/svn/trunk/ui/i18n/) and for [time picker](https://github.com/trentrichardson/jQuery-Timepicker-Addon/tree/master/localization). Save them to public/javascripts/localization.
+
+Just as it says on the [plugin source site](https://github.com/trentrichardson/jQuery-Timepicker-Addon) To use this plugin you must include jQuery and jQuery UI with datepicker and slider, so go to [jquery ui download site](http://jqueryui.com/download) create a custom download, select datepicker and slider, and select a theme, I chose Redmond.
+
+Unzip the jqueryui custom file, and copy the theme folder to /public/stylesheet. Also copy the jquery-ui-1.8.16.custom.min file to /public/javascripts.
+
+Next update the main.html file to include all the needed files, like this
+
+```
+
+finally, add the following code at the end of form template
+
+views/Application/form.html
+
+```
+[...]
+<script type="text/javascript">
+    $.datepicker.setDefaults($.datepicker.regional['es']);
+    $('#event\\.date').datetimepicker( {
+        dateFormat: 'dd-mm-yy',
+        hour: 18,
+        numberOfMonths: 2,
+        hourGrid: 1,
+        minuteGrid: 10,
+        stepHour: 1,
+        stepMinute: 10
+    });
+</script>
+[...]
+```
+
+Move on to [[Step 7 - ajaxed_countdown]].
