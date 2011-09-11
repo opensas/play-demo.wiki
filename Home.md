@@ -9,8 +9,10 @@ Moreover, the demo has been organized in several steps, each with it's own githu
 ## Prerequisites:
 
 * Be willing to have fun once again developing web applications with java!
+* Working java installation
 * Install play framework.
-* Setting up your development environment
+
+For more information, see [[setting up your development environment]]
 
 ***
 [[Step 0 - create an empty project]]
