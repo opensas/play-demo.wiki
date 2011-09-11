@@ -243,6 +243,51 @@ div.topbar-wrapper div.topbar .topbar-inner {
 }
 ```
 
+## Make table sortable
 
+download [table sorter jquery plugin](http://tablesorter.com/docs/#Download) and save jquery.tablesorter.js to public/javascripts. Then add a reference to it in main.html (it's also a good opportunity to download latest jquery version)
+
+```
+[...]
+        <link rel="shortcut icon" type="image/png" href="@{'/public/images/favicon.png'}">
+        <script src="@{'/public/javascripts/jquery-1.6.3.min.js'}" type="text/javascript" charset="${_response_encoding}"></script>
+        <script src="@{'/public/javascripts/jquery.tablesorter.min.js'}"></script>
+```
+
+and then add at the end of list.html
+
+```
+<script >
+  $(function() {
+    $("table.sorted").tablesorter({ sortList: [[1,0]] });
+  });
+</script>
+```
+
+to tell tableSorter to sort the table, you have to add a _sorted_ class to the table, like this
+
+```
+[...]<div class="row">
+#{if events}
+    <table class="zebra-striped sorted">
+        <thead>
+            <th>#</th>
+            <th>Event</th>
+[...]
+
+## Formatting date
+
+One final touch, format the event's date
+
+```
+[...]
+            <td>${event.type.name}</td>
+            <td>${event.place}</td>
+            <td>${event?.date.format('MM-dd-yyyy HH:mm')}</td>
+            <td></td>
+[...]
+```
+
+Go to [[Step 5 - actions]] to see how to add, edit and delete events.
 
 Now you can move on to [[Step 4 - styling]]
