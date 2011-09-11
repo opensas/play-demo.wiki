@@ -181,5 +181,36 @@ and a button to create a new one
 [...]
 ```
 
+## Building an event type combo
+
+For selecting the event type we will build a combo box. Replace the event's type input box in list.html with the following:
+
+```
+    type: 
+    <select name="event.type.id">
+        <option value=""${event.type==null ? ' selected' : ''}>--select an option--</option>
+        #{list types, as:'type'}
+            <option value="${type.id}"${event.type?.id==type.id ? ' selected' : ' '}>${type.name}</option>
+        #{/list}
+    </select><br />
+    <span>#{error 'event.type' /}</span><br /><br />
+```
+
+and now, in the controller, we will pass the list of EventTypes to build the combo.
+
+```
+    public static void form(Long id) {
+        final List<EventType> types = EventType.find("order by name").fetch();
+        [...]
+    	render(event, types);
+    }
+
+    public static void save(@Valid Event event) {
+    	if (validation.hasErrors()) {
+    		final List<EventType> types = EventType.find("order by name").fetch();
+    		render("@form", event, types);
+    	}
+        [...]
+```
 
 Now you can move on to [[Step 6 - styling_form]]
