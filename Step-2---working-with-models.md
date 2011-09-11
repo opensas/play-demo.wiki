@@ -10,8 +10,6 @@ git clone git@github.com:opensas/play-demo.git
 git checkout origin/02-working_with_models
 ```
 
-***
-
 ## Configure the application to work with your favorite IDE
 
 You can [configure your play app to work with eclipse](http://www.playframework.org/documentation/1.2.3/ide#eclipse). Just go to the app's root folder, and type
