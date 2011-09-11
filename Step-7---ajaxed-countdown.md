@@ -8,7 +8,7 @@ git clone git@github.com:opensas/play-demo.git
 git checkout origin/07-ajaxed_countdown
 ```
 
-## Create a utiliry library
+## Create a utility library
 
 From eclipse, create a new DateHelper utility class in the package lib.utils. This class will provide a method to establish the elapsed time between to dates.
 
@@ -57,7 +57,7 @@ public class DateHelper {
 
 Export it as a jar file and save it to lib directory, and then remove it from the project.
 
-Now exit eclipse, go to the app folder and from the command lne run
+Now exit eclipse, go to the app folder and from the command the run
 
 ```
 play eclipsify
@@ -65,7 +65,86 @@ play eclipsify
 
 Open eclipse and import once again the project, and now your utility class is available.
 
+This method works fine, but it doesn't get along too wel with play's dependencies system, just try the following:
 
+```
+play deps
+~        _            _ 
+~  _ __ | | __ _ _  _| |
+~ | '_ \| |/ _' | || |_|
+~ |  __/|_|\____|\__ (_)
+~ |_|            |__/   
+~
+~ play! 1.2.3, http://www.playframework.org
+~
+~ Resolving dependencies using /home/sas/Dropbox/Public/devel/play/apps/play-demo/conf/dependencies.yml,
+~
+~
+~ Installing resolved dependencies,
+~
+~ 	modules/crud -> /home/sas/devel/opt/play-1.2.3/modules/crud
+~
+~ *****************************************************************************
+~ WARNING: Your lib/ and modules/ directories and not synced with current dependencies (use --sync to automatically delete them)
+~
+~ 	Unknown: /home/sas/Dropbox/Public/devel/play/apps/play-demo/lib/DateHelper.jar
+~ *****************************************************************************
+~
+~ Done!
+~
+```
+
+So we'll tell play that we are using a local repository. For more info check[here](http://stackoverflow.com/questions/7184427/how-can-i-specify-a-local-jar-file-as-a-dependency-in-play-framework).
+
+Create a folder named jar from the root of your application, and move the file DateHelper.jar there, adding a version number:
+
+```
+cd ~/devel/apps/play-demo
+mkdir jar
+mv lib/DateHelper jar/DateHelper-1.0.jar
+```
+
+Then edit the dependencies file
+
+conf/dependencies.yml
+
+```
+# Application dependencies
+
+require:
+    - play -> crud
+    - provided -> DateHelper 1.0 
+repositories: 
+    - provided: 
+        type:       local 
+        artifact:   "${application.path}/jar/[module]-[revision].jar" 
+        contains: 
+            - provided -> * 
+```
+
+and finally run play deps again
+
+```
+play deps
+~        _            _ 
+~  _ __ | | __ _ _  _| |
+~ | '_ \| |/ _' | || |_|
+~ |  __/|_|\____|\__ (_)
+~ |_|            |__/   
+~
+~ play! 1.2.3, http://www.playframework.org
+~
+~ Resolving dependencies using /home/sas/Dropbox/Public/devel/play/apps/play-demo/conf/dependencies.yml,
+~
+~ 	provided->DateHelper 1.0 (from provided)
+~
+~ Installing resolved dependencies,
+~
+~ 	modules/crud -> /home/sas/devel/opt/play-1.2.3/modules/crud
+~ 	lib/DateHelper-1.0.jar
+~
+~ Done!
+```
 
 
 Our crud page form is ready, now you can move on to [[Step 7 - ajaxed_countdown]].
