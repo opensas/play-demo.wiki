@@ -29,7 +29,7 @@ views/Application/list.html
 ```
 [...]
             <td>${event.place}</td>
-            <td>${event?.date.format('MM-dd-yyyy HH:mm')}</td>
+            <td>${event?.date?.format('MM-dd-yyyy HH:mm')}</td>
             <td>#{a @delete(event.id)}<img src="@{'/public/images/delete.jpg'}" />#{/a}</td>
         </tr>
 [...]
