@@ -1,6 +1,6 @@
 # Step 3 - populating data
 
-_Purpose: show how differents way to add data to your models when developing applications. This section covers play's integrated db manager, working with crud module and loading data using fixtures._
+_Purpose: show different ways to add data to your models when developing applications. This section covers play's integrated db manager, working with crud module and loading data using fixtures._
 
 Note: you can get the sources of this step with the following commands
 
