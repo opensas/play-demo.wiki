@@ -129,6 +129,34 @@ ln -s opt/eclipse eclipse
 sudo apt-get install eclipse
 ```
 
+## final setup
+
+this is how my ~/devel folder looks like
+
+```
+ls -la ~/devel
+
+total 24
+drwxrwxr-x  6 sas sas 4096 2011-09-11 05:37 .
+drwxr-xr-x 30 sas sas 4096 2011-09-11 05:18 ..
+drwxrwxr-x  3 sas sas 4096 2011-09-11 05:19 apps
+drwxrwxr-x  2 sas sas 4096 2011-09-11 05:16 downloads
+lrwxrwxrwx  1 sas sas   19 2011-09-11 05:35 eclipse -> opt/eclipse-indigo/
+lrwxrwxrwx  1 sas sas   13 2011-09-11 05:37 jdk -> opt/jdk1.7.0/
+lrwxrwxrwx  1 sas sas    8 2011-09-11 05:37 jre -> jdk/jre/
+drwxrwxr-x  6 sas sas 4096 2011-09-11 05:47 opt
+lrwxrwxrwx  1 sas sas   15 2011-09-11 05:13 play -> opt/play-1.2.3/
+
+sas@sas-box:~$ echo $PATH
+/home/sas/devel/play:/home/sas/devel/jre/bin:/usr/lib/lightdm/lightdm:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games
+
+sas@sas-box:~$ echo $JAVA_HOME
+/home/sas/devel/jre
+
+sas@sas-box:~$ echo $JDK_HOME
+/home/sas/devel/jdk
+```
+
 that's it, you can now go to [[Step 0 - create an empty project]] to create your first play application.
 
 
