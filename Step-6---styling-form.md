@@ -148,12 +148,125 @@ views/Application/form.html
         <div class="clearfix ${errors.forKey('event.type') ? 'error' : ''}">
             <label for="event.type.id">Type</label>
             <div class="input">
-                #{combo items:types, name:'event.type.id', value:event.type.id /}
+                #{combo items:types, name:'event.type.id', value:event.type?.id /}
                 <span class="help-inline">#{error "event.name" /}</span>
                 <div class="help-inline">select the event's type</div>
             </div>
         </div> <!-- /clearfix -->
 [...]
 ```
+
+## A custom input tag
+
+We will create a custom input tags tag will let us specify each property but providing us with nice defaults.
+
+views/tags/input.html
+
+```
+%{
+	_fieldClass = _fieldClass ?: 'clearfix';
+	_errorClass = _errorClass ?: 'error';
+	_inputClass = _inputClass ?: 'xlarge';
+	_helpClass = _helpClass ?: 'help-inline';
+	_errorMessageClass = _errorMessageClass ?: _helpClass;
+	_controlClass = _controlClass ?: 'input';
+
+	_name = _name ?: 'field.name';
+	_id = _id ?: _name;
+	_label = _label ?: _name;
+	_eval = _eval ?: _name;
+	
+	if (_value==null) {
+		try {
+			_value = evaluate('_caller.' + _eval);
+		} catch (Exception e) {
+			_value = '';
+		}
+	}
+	
+	_help = _help ?: '';
+	
+	_isError = play.data.validation.Validation.errors().forKey(_name);
+	
+	_errorClass =  _isError ? ' ' + _errorClass : '';
+}%
+
+<div class="${_fieldClass}${_errorClass}">
+	<label for="${_name}">${_label}</label>
+	<div class="${_controlClass}">
+#{if _body}
+	#{doBody /}
+#{/if}
+#{else}
+		<input class="${_inputClass}${_errorClass}" id="${_id}" name="${_name}" size="30" type="text" value="${_value}"/>
+#{/else}
+		#{if _isError}<span class="${_errorMessageClass}">#{error _name /}</span>#{/if}
+		#{if _help}<div class="${_helpClass}">${_help}</div>#{/if}
+	</div>
+</div> <!-- /clearfix -->
+```
+
+As you can see, most part of the code just initializes values and provides sensitives defaults
+
+Now modifiy form.html to use our new tag.
+
+views/Application/form.html
+
+```
+#{extends 'main.html' /}
+#{set title:'Home' /}
+
+<section id="forms">
+
+<div class="page-header">
+  <h1>${event.id ? "Update event": "Create new event"}</h1>
+</div>
+
+<div class="row">
+    <div class="span4 columns">
+        <p>Enter the data for the next events.</p>
+    </div>
+
+    <div class="span12 columns">
+
+        #{ifErrors}
+            <div class="alert-message error">
+                <a class="close" href="#">&times;</a>
+                <p><strong>Oops! </strong>Errors detected.</p>
+            </div>
+        #{/ifErrors}
+    
+        #{form @save()}
+        
+        <input type="hidden" name="event.id" id="name" value="${event.id}" />
+
+        #{input name:'event.name', label:'Name', help:"enter the event's description" /}
+
+        #{input name:'event.type.id', label:'Tipo', help:"select the event's type"}
+            #{combo items:types, name:'event.type.id', value:event.type?.id /}
+        #{/input}
+        
+        #{input name:'event.place', label:'Place', help:"enter the event's place" /}
+
+        #{input name:'event.date', label:'Date & time', 
+            value:event.date?.format('MM-dd-yyyy HH:mm'), 
+            help:'enter date and time of the event (mm-dd-aaaa hh:mm)' 
+        /}        
+        
+        <div class="actions">
+            <button type="submit" class="btn primary">Save changes</button>
+            #{a @list(), class:"btn"}Cancel#{/a}
+        </div>
+        
+        #{/form}
+    
+    </div> <!-- /div class="span12 columns"> -->
+
+</div> <!-- /div class="row"> -->
+
+</section>
+```
+
+
 
 Move on to [[Step 6 - styling_form]] to make our page look a bit better.
