@@ -14,3 +14,21 @@ Moreover, the demo has been organized in several steps, each with it's own githu
 
 ***
 [[Step 0 - create an empty project]]
+
+Here we show how to create a project and we talk about the structure of a play application
+
+[[Step 1 - my first controller]]
+
+Show live editing capabilities of play framework and it's error reports for human beings
+
+[[Step 2 - working with models]]
+
+First we show you how to configure your favorite IDE and then we create a couple of entities and persist them to database.
+
+[[Step 3 - populating data]]
+
+In this section we cover differents ways to load your database with info. We take a look at play's integrated db manager, the [crud module](http://www.playframework.org/documentation/latest/crud) and [fixtures](http://www.playframework.org/documentation/latest/test#aFixturesa) support.
+
+[[Step 4 - styling]]
+
+We give our app a better appearence using twitter's bootstrap toolkit.
