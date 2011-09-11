@@ -146,5 +146,34 @@ play deps
 ~ Done!
 ```
 
+## Create a nextEvent action
+
+Now we will create an action in Application controller that will fetch the next event from the database.
+
+controllers.Application
+
+```
+    public static void nextEvent() {
+    	Event nextEvent = Event.find("date > ? order by date", new Date()).first();
+    	render(nextEvent);
+    }
+```
+
+and we'll also create a template for this partial
+
+views/Application/nextEvent.html
+
+```
+<p class="lead">
+#{if nextEvent}
+	<span class="event-countdown">Only ${nextEvent.countDown()} to</span><br />
+	<span class="next-event">${nextEvent.name}</span><br />
+#{/if}
+#{else}
+	<span class="no-events">No events in sight...</span><br />
+#{/else}
+</p>
+```
+
 
 Our crud page form is ready, now you can move on to [[Step 7 - ajaxed_countdown]].
