@@ -1,0 +1,159 @@
+# Step 6 - styling form
+
+_Purpose: in this step we will add twitter bootstrap styles to the create and update form. We will also develop a couple of custom tags to avoid repetitive code._
+
+```
+cd ~/devel/apps
+git clone git@github.com:opensas/play-demo.git
+git checkout origin/06-styling_form
+```
+
+## Applying twitter styles
+
+Applying twitter styles is just a matter of specifying all the divs and classes required by the css files. This is the structure we have to reproduce for each input:
+
+```
+		<div class="clearfix ${errors.forKey('event.name') ? 'error' : ''}">
+			<label for="event.name">Nombre</label>
+			<div class="input">
+				<input class="xlarge ${errors.forKey('event.name') ? 'error' : ''}" 
+					id="event.name" name="event.name" size="30" type="text" value="${event.name}"/>
+				<span class="help-inline">#{error "event.name" /}</span>
+				<div class="help-inline">ingrese la descripción del evento</div>
+			</div>
+		</div> <!-- /clearfix -->
+```
+
+So our form.html page will end up like this
+
+views/Application/form.html
+
+```
+#{extends 'main.html' /}
+#{set title:'Home' /}
+
+<section id="forms">
+
+<div class="page-header">
+  <h1>${event.id ? "Update event": "Create new event"}</h1>
+</div>
+
+<div class="row">
+    <div class="span4 columns">
+        <p>Enter the data for the next events.</p>
+    </div>
+
+    <div class="span12 columns">
+
+        #{ifErrors}
+            <div class="alert-message error">
+                <a class="close" href="#">&times;</a>
+                <p><strong>Oops! </strong>Errors detected.</p>
+            </div>
+        #{/ifErrors}
+    
+        #{form @save()}
+        
+        <input type="hidden" name="event.id" id="name" value="${event.id}" />
+        
+        <div class="clearfix ${errors.forKey('event.name') ? 'error' : ''}">
+            <label for="event.name">Name</label>
+            <div class="input">
+                <input class="xlarge ${errors.forKey('event.name') ? 'error' : ''}" 
+                    id="event.name" name="event.name" size="30" type="text" value="${event.name}"/>
+                <span class="help-inline">#{error "event.name" /}</span>
+                <div class="help-inline">enter the event's description'</div>
+            </div>
+        </div> <!-- /clearfix -->
+        
+        <div class="clearfix ${errors.forKey('event.type') ? 'error' : ''}">
+            <label for="event.type.id">Type</label>
+            <div class="input">
+                <select name="event.type.id">
+                    <option value=""${event.type==null ? ' selected' : ''}>--select an option--</option>
+                    #{list types, as:'type'}
+                        <option value="${type.id}"${event.type?.id==type.id ? ' selected' : ' '}>${type.name}</option>
+                    #{/list}
+                </select><br />
+                <span class="help-inline">#{error "event.name" /}</span>
+                <div class="help-inline">select the event's type'</div>
+            </div>
+        </div> <!-- /clearfix -->
+        
+        <div class="clearfix ${errors.forKey('event.place') ? 'error' : ''}">
+            <label for="event.place">Place</label>
+            <div class="input">
+                <input class="xlarge ${errors.forKey('event.place') ? 'error' : ''}" 
+                    id="event.place" name="event.place" size="30" type="text" value="${event.place}"/>
+                <span class="help-inline">#{error "event.place" /}</span>
+                <div class="help-inline">enter the event's place'</div>
+            </div>
+        </div> <!-- /clearfix -->
+        
+        <div class="clearfix ${errors.forKey('event.date') ? 'error' : ''}">
+            <label for="event.date">Date</label>
+            <div class="input">
+                <input class="xlarge ${errors.forKey('event.date') ? 'error' : ''}" 
+                    id="event.date" name="event.date" size="30" type="text" value="${event.date?.format('dd-MM-yyyy HH:mm')}"/>
+                <span class="help-inline">#{error "event.date" /}</span>
+                <div class="help-inline">enter the event's date' </div>
+            </div>
+        </div> <!-- /clearfix -->
+        
+        <div class="actions">
+            <button type="submit" class="btn primary">Save changes</button>
+            #{a @list(), class:"btn"}Cancel#{/a}
+        </div>
+        
+        #{/form}
+    
+    </div> <!-- /div class="span12 columns"> -->
+
+</div> <!-- /div class="row"> -->
+
+</section>
+```
+
+Now this works ok, and looks pretty good, but the code is too verbose and repetitive. So we can develop a custom tag in order to make things easier.
+
+## A custom combo tag
+
+Create the following file
+
+views/tags/combo.html
+
+```
+%{
+    _items = _items ?: [];
+    _value = _value ?: 0;
+    _name = _name ?: "";
+    _showEmpty = _showEmpty ?: true;
+}%
+<select name="${_name}">
+#{if _showEmpty}
+    <option value=""${_value==null ? " selected " : ""}>--select--</option>
+#{/if}
+#{list items:_items, as:'item'}
+    <option value="${item.id}"${item.id==_value ? " selected " : ""}>${item.name}</option>
+#{/list}
+</select>
+```
+
+and use it
+
+views/Application/form.html
+
+```
+[...]
+        <div class="clearfix ${errors.forKey('event.type') ? 'error' : ''}">
+            <label for="event.type.id">Type</label>
+            <div class="input">
+                #{combo items:types, name:'event.type.id', value:event.type.id /}
+                <span class="help-inline">#{error "event.name" /}</span>
+                <div class="help-inline">select the event's type</div>
+            </div>
+        </div> <!-- /clearfix -->
+[...]
+```
+
+Move on to [[Step 6 - styling_form]] to make our page look a bit better.
