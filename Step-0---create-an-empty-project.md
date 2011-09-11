@@ -71,4 +71,4 @@ public
   images
 ```
 
-Now you can move on to Step 1 - my first controller - 01-my_first_controller
+Now you can move on to [[Step 1 - my first controller]]
