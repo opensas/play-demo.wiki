@@ -123,6 +123,12 @@ cd ~/devel
 ln -s opt/eclipse eclipse
 ```
 
+> play framework also comes with an eclipse plugin, just copy it from play's installation directory to eclipse dropins directory, like this:
+
+```
+cp <play dir>/support/eclipse/org.playframework.playclipse_0.7.0.jar <eclipse dir>/dropins/
+```
+
 > Of course, you can also install it using you OS package manager, in debian bases distributions
 
 ```
