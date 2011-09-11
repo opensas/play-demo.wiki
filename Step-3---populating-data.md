@@ -66,4 +66,35 @@ then stop the application, and from the command line type
 
 ```
 
+run _play eclipsify_ again in order to include the new module in the eclipse project
+
+> Pay attention to play's warning: _However, it's often better to delete and re-import the project into your workspace since eclipse keeps dirty caches..._
+
+After running eclipsify again, 
+
+And now we'll create CRUD's controllers. By convention, CRUD's controllers will be named just like the models it relates to, with an "s".
+
+app/controllers/Events.java
+```
+package controllers;
+
+import play.mvc.*;
+
+public class Events extends CRUD {
+
+}
+```
+
+app/controllers/EventTypes.java
+```
+package controllers;
+
+import play.mvc.*;
+
+public class EventTypes extends CRUD {
+
+}
+```
+
+
 Everything seems to work, but we have no data. Go to [[Step 3 - populating data]] to see how we can add some events to our database.
