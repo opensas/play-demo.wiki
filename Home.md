@@ -51,30 +51,30 @@ Here we'll add a count down, showing the time remaining for the next event. We w
 
 We will see how play helps us build human readeble and elegants urls.
 
-[[Step 9 - authentication]] ** TODO!!! **
+[[Step 9 - authentication]] **TO DO!!!**
 
 In this step we will see how our user can authenticate themselves using facebook or twitter.
 
-[[Step 10 - authorization]] ** TODO!!! **
+[[Step 10 - authorization]] **TO DO!!!**
 
 How to protect pages and allow certain actions only to authenticated users.
 
-[[Step 11 - internationalizing]] ** TODO!!! **
+[[Step 11 - internationalizing]] **TO DO!!!**
 
 In this step we will see how to prepare your application to support different languages.
 
-[[Step 12 - testing it all]] ** TODO!!! **
+[[Step 12 - testing it all]] **TO DO!!!**
 
 We will see how to build automated tests.
 
-[[Step 13 - deploy to heroku]] ** TODO!!! **
+[[Step 13 - deploy to heroku]] **TO DO!!!**
 
 Deploying our app to heroku's cloud computing platform.
 
-[[Step 14 - deploy to gae]] ** TODO!!! **
+[[Step 14 - deploy to gae]] **TO DO!!!**
 
 Deploying our app to google's application engine cloud computing platform
 
-[[Step 15 - next steps]] **TODO!!!**
+[[Step 15 - next steps]] **TO DO!!!**
 
 Here we will talk about the next steps you can make to keep learning and having fun with play! framework.
