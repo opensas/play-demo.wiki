@@ -219,13 +219,13 @@ Event(first):
    name: Drools and jBPM5
    type: presentation
    place: 64 rue Taitbout, PARIS
-   date: 17-06-2011 9:00:00
+   date: 06-17-2011 9:00:00
 
 Event(second):
    name: Search Engines
    type: presentation
    place: One Brattle Square, Cambridge
-   date: 23-06-2011 18:30:00
+   date: 06-23-2011 18:30:00
 
 Event(Third):
    name: Scale the Everest with Scala
@@ -237,7 +237,7 @@ Event(Fourth):
    name: Play! framework, a java web framework for non-purists
    type: workshop
    place: 64 rue Taitbout, PARIS
-   date: 25-08-2011 20:00:00
+   date: 08-25-2012 20:00:00
 ```
 
 Now we'll create a job that will be executed everytime our application starts up, and it will populate our database with the info from the fixture file.
@@ -306,5 +306,7 @@ views/Application/list.html
 ```
 #{a @loadFromYamlFile()}load data from yaml file#{/a}
 ```
+
+***
 
 Now you can move on to [[Step 4 - styling]]
