@@ -235,4 +235,4 @@ Now we have a fully functional CRUD page that allows us to list, create, update 
 
 ***
 
-Move on to [[Step 6 - styling_form]] to make our page look a bit better.
+Move on to [[Step 6 - styling form]] to make our pages look a bit better.
