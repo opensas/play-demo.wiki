@@ -75,6 +75,6 @@ Deploying our app to heroku's cloud computing platform.
 
 Deploying our app to google's application engine cloud computing platform
 
-[[Step 15 - next steps]] ** TODO!!! **
+[[Step 15 - next steps]] **TODO!!!**
 
 Here we will talk about the next steps you can make to keep learning and having fun with play! framework.
