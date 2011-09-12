@@ -1,6 +1,6 @@
 # Step 9 - authentication
 
-_Purpose: in this step we will see how our user can authenticate themselves using facebook or twitter.._
+_Purpose: in this step we will see how our user can authenticate themselves using facebook or twitter._
 
 ```
 cd ~/devel/apps
