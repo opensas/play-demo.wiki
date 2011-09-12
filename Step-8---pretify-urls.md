@@ -1,6 +1,6 @@
 # Step 8 - pretify urls
 
-_Purpose: in this step we will see how play helps us build human readeble and elegants urls.._
+_Purpose: in this step we will see how play helps us build human readeble and elegants urls._
 
 ```
 cd ~/devel/apps
