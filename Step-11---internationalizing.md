@@ -12,4 +12,4 @@ git checkout origin/11-internationalizing
 
 ***
 
-Now we are going to [[Step 12 - going with heroku]].
+Now we are going to [[Step 12 - testing it all]].
