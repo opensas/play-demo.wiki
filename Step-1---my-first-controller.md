@@ -94,4 +94,6 @@ In /app/controllers/Application.java (around line 12)
 
 Just fix the typo, add the semicolon, and hit reload.
 
+***
+
 Now you can move on to [[Step 2 - working with models]]
