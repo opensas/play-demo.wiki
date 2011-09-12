@@ -1,6 +1,6 @@
 # Step 10 - authorization
 
-_Purpose: in this step we will see how to protect pages and allow certain actions only to authenticated users.._
+_Purpose: in this step we will see how to protect pages and allow certain actions only to authenticated users._
 
 ```
 cd ~/devel/apps
