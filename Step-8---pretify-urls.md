@@ -19,9 +19,38 @@ save changes    -> POST      application/save
 delete an event -> DELETE    delete/xxx
 ```
 
-we can do better than that!
+we can do better than that! So open routes files and add the following routes
 
+conf/routes
+
+```
+# Home page
+GET     /                               Application.list
+GET     /events                         Application.list
+
+GET	/edit/{id}			Application.form
+GET	/new				Application.form
+
+POST	/save				Application.save
+
+DELETE	/delete/{id}			Application.delete
+
+GET	/load				Application.loadFromYaml
+
+*	/admin				module:crud
+
+# Ignore favicon requests
+GET     /favicon.ico                            404
+
+# Map static resources from the /app/public folder to the /public path
+GET     /public/                                staticDir:public
+
+# Catch all
+# *       /{controller}/{action}                  {controller}.{action}
+```
+
+> For security reasons, it is always a good advice to comment the _catch all_ route when going in production.
 
 ***
 
-Our site is almost ready, now we are going to [[Step 8 - pretify_urls]].
+Our site is ready, now we are going to [[Step 8 - pretify_urls]].
