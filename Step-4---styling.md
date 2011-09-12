@@ -158,7 +158,7 @@ body {
   position: relative;
 }
 section {
-  padding-top: 60px;
+  padding-top: 20px;
 }
 section > .row {
   margin-bottom: 10px;
@@ -173,13 +173,14 @@ section > .row {
   background-image: -khtml-gradient(linear, left top, left bottom, from(#004D9F), to(#049cd9));
   filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#004D9F', endColorstr='#049cd9', GradientType=0); /* IE8 and down */
 }
-#masthead div.inner, #footer div.inner {
+#masthead div.inner, #footer div.inner, #masthead div#next-event {
   background: transparent url(../images/grid-18px.png) top center;
-  padding: 10px 0;
   -webkit-box-shadow: inset 0 10px 30px rgba(0, 0, 0, 0.3);
      -moz-box-shadow: inset 0 10px 30px rgba(0, 0, 0, 0.3);
           box-shadow: inset 0 10px 30px rgba(0, 0, 0, 0.3);
 }
+
+
 #masthead h1,
 #footer h1,
 #masthead p,
@@ -241,6 +242,16 @@ div.topbar-wrapper div.topbar .topbar-inner {
      -moz-border-radius: 4px;
           border-radius: 4px;
 }
+
+#masthead p.lead .event-countdown,  #masthead p.lead .no-events {
+    font-size: 16px;
+    font-style: italic;
+}
+
+#masthead p.lead .next-event {
+    font-size: 26px;
+    font-weight: bold;
+}
 ```
 
 ## Make table sortable
@@ -289,5 +300,7 @@ One final touch, format the event's date
 ```
 
 Go to [[Step 5 - actions]] to see how to add, edit and delete events.
+
+***
 
 Now you can move on to [[Step 4 - styling]]
