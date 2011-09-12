@@ -1,6 +1,6 @@
 # Step 11 - internationalizing
 
-_Purpose: in this step we will see how to prepare your application to support different languages.._
+_Purpose: in this step we will see how to prepare your application to support different languages._
 
 ```
 cd ~/devel/apps
