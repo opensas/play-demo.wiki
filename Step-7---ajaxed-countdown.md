@@ -227,4 +227,6 @@ views/main.html
 
 You can see it in action at [http://localhost:9000](http://localhost:9000)
 
+***
+
 Our site is almost ready, now we are going to [[Step 8 - pretify_urls]].
