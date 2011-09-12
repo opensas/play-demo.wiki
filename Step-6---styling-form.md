@@ -370,4 +370,12 @@ views/Application/form.html
 [...]
 ```
 
+> One little detail, tiempicker css didn't get along quite well with twitter bootstrap, so I had to add
+
+```
+div.ui-datepicker { margin-top: 50px; }
+```
+
+to public/stylsheets/jquery-ui-timepicker-addon.css
+
 Our crud page form is ready, now you can move on to [[Step 7 - ajaxed_countdown]].
