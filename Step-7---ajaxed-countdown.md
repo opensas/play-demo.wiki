@@ -189,6 +189,42 @@ views/Application/nextEvent.html
 
 You can test it navigating to [http://localhost:9000/application/nextEvent](http://localhost:9000/application/nextEvent). If there are no events in sight, change any event's time to a future date and try again.
 
+## Create a header to show the time remaining for next event
 
+create the file
 
-Our crud page form is ready, now you can move on to [[Step 7 - ajaxed_countdown]].
+views/partials/header.html
+
+```
+	<div id="masthead">
+		<div id="next-event"></div>
+	</div>
+	
+<script type="text/javascript">
+	$('#next-event').load('@{nextEvent()}');
+	setInterval(function() {
+		$('#next-event').load('@{nextEvent()}');
+	}, 2000);
+</script>
+```
+
+and include it in the main template
+
+views/main.html
+
+```
+[...]
+    <body>
+        #{include 'partials/topbar.html' /}
+        #{include 'partials/header.html' /}
+        <div class="container">    
+            #{doLayout /}
+        </div> <!-- /container -->
+        #{include 'partials/footer.html' /}
+    </body>
+[...]
+```
+
+You can see it in action at [http://localhost:9000](http://localhost:9000)
+
+Our site is almost ready, now we are going to [[Step 8 - pretify_urls]].
