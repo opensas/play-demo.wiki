@@ -71,4 +71,6 @@ public
   images
 ```
 
+***
+
 Now you can move on to [[Step 1 - my first controller]]
