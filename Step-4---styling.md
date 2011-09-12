@@ -299,8 +299,6 @@ One final touch, format the event's date
 [...]
 ```
 
-Go to [[Step 5 - actions]] to see how to add, edit and delete events.
-
 ***
 
-Now you can move on to [[Step 4 - styling]]
+Go to [[Step 5 - actions]] to see how to add, edit and delete events.
