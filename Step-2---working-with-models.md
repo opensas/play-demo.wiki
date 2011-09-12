@@ -144,4 +144,6 @@ db=mem
 
 No go back to your browser and refresh the page. 
 
+***
+
 Everything seems to work, but we have no data. Go to [[Step 3 - populating data]] to see how we can add some events to our database.
