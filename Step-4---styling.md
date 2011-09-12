@@ -285,6 +285,7 @@ to tell tableSorter to sort the table, you have to add a _sorted_ class to the t
             <th>#</th>
             <th>Event</th>
 [...]
+```
 
 ## Formatting date
 
