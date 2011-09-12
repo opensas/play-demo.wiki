@@ -53,4 +53,4 @@ GET     /public/                                staticDir:public
 
 ***
 
-Our site is ready, now we are going to [[Step 8 - pretify_urls]].
+Our site is ready, now we are going to [[Step 9 - authentication]].
