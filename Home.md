@@ -34,3 +34,47 @@ In this section we cover differents ways to load your database with info. We tak
 [[Step 4 - styling]]
 
 We give our app a better appearence using twitter's bootstrap toolkit.
+
+[[Step 5 - actions]]
+
+In this step we will develop add, update and delete actions
+
+[[Step 6 - styling form]]
+
+Add twitter bootstrap styles to the create and update form. We will also develop a couple of custom tags to avoid repetitive code.
+
+[[Step 7 - ajaxed countdown]]
+
+Here we'll add a count down, showing the time remaining for the next event. We will also show how to use your own libraries and how to make them get along with play's dependencies system.
+
+[[Step 8 - pretify urls]]
+
+We will see how play helps us build human readeble and elegants urls.
+
+[[Step 9 - authentication]] ** TODO!!! **
+
+In this step we will see how our user can authenticate themselves using facebook or twitter.
+
+[[Step 10 - authorization]] ** TODO!!! **
+
+How to protect pages and allow certain actions only to authenticated users.
+
+[[Step 11 - internationalizing]] ** TODO!!! **
+
+In this step we will see how to prepare your application to support different languages.
+
+[[Step 12 - testing it all]] ** TODO!!! **
+
+We will see how to build automated tests.
+
+[[Step 13 - deploy to heroku]] ** TODO!!! **
+
+Deploying our app to heroku's cloud computing platform.
+
+[[Step 14 - deploy to gae]] ** TODO!!! **
+
+Deploying our app to google's application engine cloud computing platform
+
+[[Step 15 - next steps]] ** TODO!!! **
+
+Here we will talk about the next steps you can make to keep learning and having fun with play! framework.
