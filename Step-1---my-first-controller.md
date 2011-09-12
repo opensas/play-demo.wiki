@@ -10,8 +10,6 @@ git clone git@github.com:opensas/play-demo.git
 git checkout origin/01-my_first_controller
 ```
 
-***
-
 ## Edit Application.index.html template
 
 Go to app root folder, and, if it's not already started, start your app.
