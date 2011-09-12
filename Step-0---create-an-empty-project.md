@@ -1,5 +1,5 @@
 # Step 0 - create an empty project
-
+ 
 _Purpose: the purpose of this step is to show you how to create a new app with play and to explain the general structure of a play application._
 
 ## Creating your first play app
