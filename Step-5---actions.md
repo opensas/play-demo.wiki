@@ -233,4 +233,6 @@ controllers.Application
 
 Now we have a fully functional CRUD page that allows us to list, create, update and deleted events.
 
+***
+
 Move on to [[Step 6 - styling_form]] to make our page look a bit better.
