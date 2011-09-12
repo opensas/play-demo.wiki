@@ -378,4 +378,6 @@ div.ui-datepicker { margin-top: 50px; }
 
 to public/stylsheets/jquery-ui-timepicker-addon.css
 
+***
+
 Our crud page form is ready, now you can move on to [[Step 7 - ajaxed_countdown]].
