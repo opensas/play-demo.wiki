@@ -95,6 +95,28 @@ Our function would be like this
 </script>
 ```
 
+### Getting help from the community
+
+The sharp reader might have noticed that the http delete method _IS_ harcoded, and that if we later change this from the routes file we would have to update every page anyway. We asked it at [play framework google group](http://groups.google.com/group/play-framework) and in hours there was a [pull request](https://github.com/playframework/play/pull/343) with this new functionality ready to be integrated in the framework. That speaks a lot about play community's willingness to help other people and improve the framework.
+
+So with the new tag contributed by play community, the script would end up like this
+
+```
+[...]
+<script>
+    function del(id) {
+    	var router = #{jsRoute @delete(':id') /}
+        $.ajax( {
+        	type: router.method,
+        	url: router.url( {"id": id} );
+        });
+        $("#row_" + id).fadeOut(1000);
+    }
+</script>
+```
+
+> To use this functionality you would have to patch the framework yourself, which is not as difficult as it sounds, or just wait for the next play release.
+
 ## Edit and Save actions
 
 Now we will develop two actions, one is in charge of setting up the form to create or update an event, and the other will save the information to the database.
