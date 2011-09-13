@@ -28,25 +28,25 @@ conf/routes
 GET     /                               Application.list
 GET     /events                         Application.list
 
-GET	/edit/{id}			Application.form
-GET	/new				Application.form
+GET     /edit/{id}                      Application.form
+GET     /new                            Application.form
 
-POST	/save				Application.save
+POST    /save                           Application.save
 
-DELETE	/delete/{id}			Application.delete
+DELETE  /delete/{id}                    Application.delete
 
-GET	/load				Application.loadFromYaml
+GET     /load                           Application.loadFromYaml
 
-*	/admin				module:crud
+*       /admin                          module:crud
 
 # Ignore favicon requests
-GET     /favicon.ico                            404
+GET     /favicon.ico                    404
 
 # Map static resources from the /app/public folder to the /public path
-GET     /public/                                staticDir:public
+GET     /public/                        staticDir:public
 
 # Catch all
-# *       /{controller}/{action}                  {controller}.{action}
+# *       /{controller}/{action}        {controller}.{action}
 ```
 
 > For security reasons, it is always a good advice to comment the _catch all_ route when going in production.
