@@ -19,7 +19,7 @@ save changes    -> POST      application/save
 delete an event -> DELETE    delete/xxx
 ```
 
-we can do better than that! So open routes files and add the following routes
+We can do better than that! So open routes files and add the following routes:
 
 conf/routes
 
