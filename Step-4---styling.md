@@ -116,7 +116,6 @@ create the file app/views/partials/topbar.html
 and create also a view/partials/footer.html
 
 ```
-[...]
 <div id="footer">
 	<div class="inner">
 		<div class="container">
@@ -128,7 +127,6 @@ and create also a view/partials/footer.html
 		</div>
 	</div>
 </div>
-[...]
 ```
 
 now include both files in main.html template
