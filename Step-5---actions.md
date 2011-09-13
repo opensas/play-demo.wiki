@@ -97,7 +97,7 @@ Our function would be like this
 
 ### Getting help from the community
 
-The sharp reader might have noticed that the http delete method _IS_ harcoded, and that if we later change this from the routes file we would have to update every page anyway. We asked it at [play framework google group](http://groups.google.com/group/play-framework) and in hours there was a [pull request](https://github.com/playframework/play/pull/343) with this new functionality ready to be integrated in the framework. That speaks a lot about play community's willingness to help other people and improve the framework.
+The sharp reader might have noticed that the http delete method _is harcoded_, and that if we later change this from the routes file we would have to update every page anyway. We asked it at [play framework google group](http://groups.google.com/group/play-framework) and in hours there was a [pull request](https://github.com/playframework/play/pull/343) with this new functionality ready to be integrated in the framework. That speaks a lot about play community's willingness to help other people and improve the framework.
 
 So with the new tag contributed by play community, the script would end up like this
 
