@@ -14,7 +14,7 @@ git checkout origin/03-populating_data
 
 Open up another browser and navigate to [http://localhost:9000/@db](http://localhost:9000/@db).
 
-Enter _jdbc:h2:mem:play_ for _URL JDBC_, _sa_ for user name and leave the password empty.
+Enter **jdbc:h2:mem:play** for _URL JDBC_, **sa** for user name and leave the password empty.
 
 You can execute sql statements to query and update the data in the in-memory H2 database. Enter the following commands to create a couple of events:
 
