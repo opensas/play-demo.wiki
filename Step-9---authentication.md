@@ -192,7 +192,7 @@ views/Secure/login.html
 
 We can give it a try
 
-After that we just have to also register our app with facebook, and implement the action that will authenticate us with facebook. So add the following action to Secure controller:
+After that, go to [facebook developer's page](https://developers.facebook.com/apps), register the app, and implement the action that will authenticate us with facebook. So add the following action to Secure controller:
 
 controllers.Secure
 
