@@ -198,6 +198,13 @@ controllers.Secure
 
 ```
 [...]
+	public static OAuth2 FACEBOOK = new OAuth2(
+	    Play.configuration.getProperty("facebook.authorizationURL"),
+	    Play.configuration.getProperty("facebook.accessTokenURL"),
+	    Play.configuration.getProperty("facebook.clientid"),
+	    Play.configuration.getProperty("facebook.secret")
+	);
+[...]
 public static void oauthFacebook() throws Throwable
     {
         if ( params.get("error") != null ) {
