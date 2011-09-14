@@ -25,11 +25,13 @@ Callback url: _http://127.0.0.1/oautht_
 
 After this, you'll see a page with the following info
 
+```
 Consumer key         kkkkkkkkkkkkkkkkkk
 Consumer secret      ssssssssssssssssssssssssssssss
 Request token URL    https://api.twitter.com/oauth/request_token
 Authorize URL        https://api.twitter.com/oauth/authorize
 Access token URL     https://api.twitter.com/oauth/access_token
+```
 
 Now go to your application.conf and create the following entries:
 
