@@ -16,12 +16,13 @@ Go to [https://appengine.google.com/](https://appengine.google.com/) (you wil ob
 
 Once you set up your app, download gae sdk 1.4 from [here](http://googleappengine.googlecode.com/files/appengine-java-sdk-1.4.0.zip).
 
+> Take into account that gae needs a 1.6 java version.
+
 Following the installation explained at [[setting up your development environment]], unzip it to ~/devel/opt and create a symbolic link to it, like this (of course you can install it anywhere you wnat)
 
 ```
 ln -s ~/devel/opt/appengine-java-sdk-1.4.0/ ~/devel/gae
 ```
-> Take into account that gae needs a 1.6 java version.
 
 > Gae doesn't get along too well with JPA, so it's recommended to user another data layer. In our case, as it's recommended in [play's documentation](http://www.playframework.org/documentation/1.0/gae#aAboutJPAa), we'll use [siena](http://www.sienaproject.com/index.html).
 
