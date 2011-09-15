@@ -8,7 +8,7 @@ unzip play-1.2.3.zip
 ```
 So in the end it's just a matter of taste. Here I'll introduce my favorite setup.
 
-## preparing directories
+## Preparing directories
 
 I like to work with the following directory structure
 
@@ -112,7 +112,7 @@ play version
 
 that's it
 
-## install eclipse
+## Install eclipse
 
 Go to eclipse web site and download the [Eclipse Classic edition](http://www.eclipse.org/downloads/download.php?file=/eclipse/downloads/drops/R-3.7-201106131736/eclipse-SDK-3.7-linux-gtk.tar.gz) to ~/devel/downloads folder. Then uncompress it and create the symlink
 
@@ -135,7 +135,7 @@ cp <play dir>/support/eclipse/org.playframework.playclipse_0.7.0.jar <eclipse di
 sudo apt-get install eclipse
 ```
 
-## final setup
+## Final setup
 
 this is how my ~/devel folder looks like
 
@@ -162,5 +162,15 @@ sas@sas-box:~$ echo $JAVA_HOME
 sas@sas-box:~$ echo $JDK_HOME
 /home/sas/devel/jdk
 ```
+
+## Some extras (not needed, but highly desirable)
+
+A source code control system is almost a must nowdays, and git is one great choice for such a job. With github, it provides everything you need to start open source projects.
+
+Follow [this](http://help.github.com/linux-set-up-git/) github guide to get you up and running.
+
+Also if you rather use a graphical git client, you might want to have a look at [syntevo's git client](http://www.syntevo.com/smartgit/index.html).
+
+***
 
 that's it, now you can go to [[Step 0 - create an empty project]] to create your first play application.
