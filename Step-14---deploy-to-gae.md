@@ -16,19 +16,19 @@ Go to [https://appengine.google.com/](https://appengine.google.com/) (you wil ob
 
 Once you set up your app, download gae sdk 1.4 from [here](http://googleappengine.googlecode.com/files/appengine-java-sdk-1.4.0.zip).
 
-Following our previous setup, unzip it to ~/devel/opt and create a symbolic link to it, like this
+Following the installation explained at [[setting up your development environment]], unzip it to ~/devel/opt and create a symbolic link to it, like this (of course you can install it anywhere you wnat)
 
 ```
 ln -s ~/devel/opt/appengine-java-sdk-1.4.0/ ~/devel/gae
 ```
 > Take into account that gae needs a 1.6 java version.
 
+> Gae doesn't get along too well with JPA, so it's recommended to user another data layer. In our case, as it's recommended in [play's documentation](http://www.playframework.org/documentation/1.0/gae#aAboutJPAa), we'll use [siena](http://www.sienaproject.com/index.html).
+
 Edit your dependencies file like this:
 
 ```
 ## Application dependencies
-
-Gae doesn't get along too well with JPA, so it's recommended to user another data layer. In our case, as it's recommended in [play's documentation](http://www.playframework.org/documentation/1.0/gae#aAboutJPAa), we'll use [siena](http://www.sienaproject.com/index.html).
 
 require:
     - play -> crud
@@ -58,7 +58,7 @@ This will tell play to install all the dependencies.
 
 Now we have to update our project to replace every reference to JPA with Siena.
 
-So in our models we remove every import, and we remove te @Entity and @ManyToOne annotations, and we also have to create the findById method, like this:
+So in our models we remove every import, the @Entity and @ManyToOne annotations, and we also have to create the findById method, like this:
 
 ```
 [...]
@@ -75,9 +75,17 @@ public class Event extends EnhancedModel {
 
 > Notice how we extend from EnhancedModel from siena package. Be sure to always import siena packages instead of javax.persistence.
 
+> The siena.EnhancedModel is just like the siena.Model, but it automatically adds the followgin helper method that is needed by siena:
+
+```
+        public static Query<Event> all() {
+                return Model.all(Event.class);
+        }
+```
+
 ## Migrating queries to Siena
 
-Siena syntax for querying the datasource is a little bit different, so will have to do a couple of adjustments. Do the following replacements (we left commented out the original syntax
+Siena syntax for querying the datasource is a little bit different, so we'll have to do a couple of adjustments. Do the following replacements (we left commented out the original syntax)
 
 controllers.Application
 
@@ -117,7 +125,7 @@ replace
 
 As you can see, all these are trivial changes.
 
-Siena does not automatically populates related objects, so you have to do it by hand. Modify views/Application/list.html
+Siena does not automatically populate related objects, so you have to do it by yourself. Modify views/Application/list.html
 
 ```
             <td>${event.id}</td>
@@ -143,7 +151,7 @@ lib.utils.BootstrapJob
 
 Don't forget to comment the db configuration in application.conf, in order for siena to use gae's datastore instead of the in memory h2 database.
 
-cont/application.conf
+conf/application.conf
 
 ```
 #   - fs  : for a simple file written database (H2 file stored)
@@ -179,9 +187,97 @@ When you run the gae application for the first time, a war folder will be create
 </appengine-web-app>
 ```
 
-Gae allow you to have many version running at the same time. Go to [https://appengine.google.com/](https://appengine.google.com/), choose your app, click on Versions, and there you can delete version as well as set the default one. To access a specific version you can en
+Gae allows you to have many version running at the same time. Go to [https://appengine.google.com/](https://appengine.google.com/), choose your app, click on Versions, and there you can delete version as well as set the default one. To access a specific version you can prefix the url with the version, like this: _http://2.jugar-demo.appspot.com_
 
-there you can set the default version
+## Deploying to GAE
+
+To deploy your app, just run the following command:
+
+```
+play gae:deploy --gae=/home/sas/devel/gae
+```
+
+> You can optionally set GAE_PATH environment variable to omit _--gae_ parameter.
+
+Go ahead and test your app at gae. This application is available at [http://jugar-demo.appspot.com/](http://jugar-demo.appspot.com/).
+
+## Setting a cron job
+
+Gae module currently doesn't support play's jobs. But there's an easy workaround. Just create a cron.xml file to tell gae to run a specific task at regular intervals. For more info see [here](http://code.google.com/appengine/docs/java/config/cron.html).
+
+Save a file cron.xml in WEB-INF directory of your application (alongside appengine-web.xml) with the following contents:
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<cronentries>
+  <cron>
+    <url>/load</url>
+    <description>Repopulate demo data every 30 minutes</description>
+    <schedule>every 3 minutes</schedule>
+  </cron>
+</cronentries>
+```
+
+## caching next event to speed things up (and avoid google pricing!)
+
+Our app is issuing an http request every 2 seconds to display the next event, and accordingly the action Application.nextEvent access the datastore to retrieve the info.
+
+It's wise to cache this database access, not only from a performance point of view, but also because of google policy pricing.
+
+So we'll create two private methods to get the next event and save it to the cache
+
+```
+[...]
+    private static Event getNextEvent() {
+        Event nextEvent = (Event) Cache.get("nextEvent");
+        if (nextEvent==null) {
+            nextEvent = refreshNextEvent();
+        }
+        return nextEvent;
+    }
+    
+    private static Event refreshNextEvent() {
+        final Event nextEvent = Event.all().filter("date>", new Date()).order("date").get();
+        Cache.set("nextEvent", nextEvent);
+        return nextEvent;
+    }
+```
+
+then we'll have to update the methods that modify events to refresh cached next event
+
+```
+[...]
+    public static void delete(Long id) {
+        final Event event = Event.findById(id);
+        event.delete();
+        refreshNextEvent();
+        list();
+    }
+[...]
+    public static void save(@Valid Event event) {
+        if (validation.hasErrors()) {
+            render("@form", event);
+        }
+        event.save();
+        refreshNextEvent();
+        flash.success("event successfully saved!");
+        list();
+    }
+
+    public static void nextEvent() {
+        final Event nextEvent = getNextEvent();
+        render(nextEvent);
+    }
+    
+    public static void loadFromYamlFile() {
+        new BootstrapJob().doJob();
+        refreshNextEvent();
+        list();
+    }
+[...]
+```
+
+that's it, our app is finnaly running on gae
 
 ***
 
