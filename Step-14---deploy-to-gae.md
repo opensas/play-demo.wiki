@@ -28,7 +28,7 @@ Edit your dependencies file like this:
 ```
 ## Application dependencies
 
-Gae doesn't get along too well with JPA
+Gae doesn't get along too well with JPA, so it's recommended to user another data layer. In our case, as it's recommended in [play's documentation](http://www.playframework.org/documentation/1.0/gae#aAboutJPAa), we'll use [siena](http://www.sienaproject.com/index.html).
 
 require:
     - play -> crud
@@ -50,12 +50,133 @@ And from the command line run:
 play deps --forceCopy --sync
 ```
 
-To tell play to install all the dependencies.
+This will tell play to install all the dependencies.
 
-> The _--sync_ options deletes every file not recognized as a dependency, in our case it will remove the _crud_ module and replace it with _crudsiena_.
+> The _--sync_ options deletes every file not recognized as a dependency, in our case it will remove the _crud_ module and replace it with _crudsiena_. The _--forceCopy_ option tells play to install every module in the application's directory, instead of installing it in the play framework installation folder.
 
+## Migrating models to Siena
 
+Now we have to update our project to replace every reference to JPA with Siena.
 
+So in our models we remove every import, and we remove te @Entity and @ManyToOne annotations, and we also have to create the findById method, like this:
+
+```
+[...]
+public class Event extends EnhancedModel {
+
+	@Id(Generator.AUTO_INCREMENT)
+	public Long id;
+[...]
+	public Event findById(Long Id) {
+		return all().filter("id", id).get();
+	}
+[...]
+```
+
+> Notice how we extend from EnhancedModel from siena package. Be sure to always import siena packages instead of javax.persistence.
+
+## Migrating queries to Siena
+
+Siena syntax for querying the datasource is a little bit different, so will have to do a couple of adjustments. Do the following replacements (we left commented out the original syntax
+
+controllers.Application
+
+```
+    public static void list() {
+    	Secure.loadUser();
+    	//List<Event> events = Event.find("order by date desc").fetch();
+        List<Event> events = Event.all().order("-date").fetch();
+        render(events);
+    }
+
+[...]
+    public static void nextEvent() {
+    	//Event nextEvent = Event.find("date > ? order by date", new Date()).first();
+    	Event nextEvent = Event.all().filter("date >", new Date()).order("date").get();
+    	render(nextEvent);
+    }
+[...]
+	@SuppressWarnings("unused")
+	@Before
+	private static void loadEventTypes() {
+		//renderArgs.put("types", EventType.find("order by name").fetch());
+		renderArgs.put("types", EventType.all().order("name").fetch());
+	}
+```
+
+also in controller.Secure
+replace
+
+```
+            OAuth2.Response response = FACEBOOK.retrieveAccessToken(authUrl);
+            //User user = User.find("accessToken = ?", response.accessToken).first();
+            User user = User.all().filter("accessToken", response.accessToken).get();
+            if ( user == null ) {
+                user = new User();
+```
+
+As you can see, all these are trivial changes.
+
+Siena does not automatically populates related objects, so you have to do it by hand. Modify views/Application/list.html
+
+```
+            <td>${event.id}</td>
+            <td>#{a @form(event.id)}${event.name}#{/a}</td>
+            <td>${models.EventType.findById(event.type.id)?.name}</td>
+            <td>${event.type}</td>
+            <td>${event.place}</td>
+```
+
+You also have to adjust the Bootstrap job
+
+lib.utils.BootstrapJob
+
+```
+	@Override
+	public void doJob() {
+		//Fixtures.deleteAllModels();
+		//Fixtures.loadModels("data.yml");
+		SienaFixtures.deleteAllModels();
+		SienaFixtures.loadModels("data.yml");
+	}
+```
+
+Don't forget to comment the db configuration in application.conf, in order for siena to use gae's datastore instead of the in memory h2 database.
+
+cont/application.conf
+
+```
+#   - fs  : for a simple file written database (H2 file stored)
+# db=mem
+```
+
+when starting the app you should see the following message
+
+```
+01:42:17,860 INFO  ~ The backing store, /home/sas/devel/apps/play-demo/tmp/datastore, does not exist. It will be created.
+```
+
+Then map the /admin route to the crudsiena module, instead of the crud module
+
+conf/routes
+
+```
+*       /admin                                  module:crudsiena
+```
+
+> You can also modify /crudsiena-2.0.2/views.CRUD/layout.html tempalte to update jquery to the latest version.
+
+And that's it, we converted our whole app from JPA to Siena.
+
+## Set application name and version
+
+When you run the gae application for the first time, a war folder will be created. Inside you'll find a WEB_INF folder with a appengine-web.xml file. Set the application name and version.
+
+```
+<appengine-web-app xmlns="http://appengine.google.com/ns/1.0">
+	<application>jugar-demo</application>
+	<version>1</version>
+</appengine-web-app>
 ```
 
 ***
