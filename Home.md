@@ -73,7 +73,7 @@ We will see how to build automated tests.
 
 Deploying our app to heroku's cloud computing platform.
 
-[[Step 14 - deploy to gae]] **TO DO!!!**
+[[Step 14 - deploy to gae]]
 
 Deploying our app to google's application engine cloud computing platform
 
