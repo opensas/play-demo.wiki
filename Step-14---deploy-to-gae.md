@@ -174,10 +174,14 @@ When you run the gae application for the first time, a war folder will be create
 
 ```
 <appengine-web-app xmlns="http://appengine.google.com/ns/1.0">
-	<application>jugar-demo</application>
+	<application>jugar-demo</applicatn>
 	<version>1</version>
 </appengine-web-app>
 ```
+
+Gae allow you to have many version running at the same time. Go to [https://appengine.google.com/](https://appengine.google.com/), choose your app, click on Versions, and there you can delete version as well as set the default one. To access a specific version you can en
+
+there you can set the default version
 
 ***
 
