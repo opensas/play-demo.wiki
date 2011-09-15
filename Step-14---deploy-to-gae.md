@@ -18,7 +18,7 @@ Once you set up your app, download gae sdk 1.4 from [here](http://googleappengin
 
 > Take into account that gae needs a 1.6 java version.
 
-Following the installation explained at [[setting up your development environment]], unzip it to ~/devel/opt and create a symbolic link to it, like this (of course you can install it anywhere you wnat)
+Following the installation explained at [[setting up your development environment]], unzip it to ~/devel/opt and create a symbolic link to it, like this (of course you can install it anywhere you want)
 
 ```
 ln -s ~/devel/opt/appengine-java-sdk-1.4.0/ ~/devel/gae
