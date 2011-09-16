@@ -53,7 +53,7 @@ Here we'll add a count down, showing the time remaining for the next event. We w
 
 We will see how play helps us build human readeble and elegants urls.
 
-[[Step 9 - authentication]] **TO DO!!!**
+[[Step 9 - authentication]]
 
 In this step we will see how our user can authenticate themselves using facebook or twitter.
 
