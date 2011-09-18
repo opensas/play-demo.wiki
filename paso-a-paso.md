@@ -64,9 +64,9 @@ _objetivo: mostrar cómo play! nos permite trabajar dinámicamente con nuestra a
 Hola ${name}
 ```
 
-### refrescar el explorador, mostrar que toma los cambios automaticamente
+* **refrescar el explorador, mostrar que toma los cambios automaticamente**
 
-### editar Application.java con un editor de texto
+* **editar Application.java con un editor de texto**
 
 ```
     public static void index(String name) {
@@ -74,9 +74,9 @@ Hola ${name}
     }
 ```
 
-### introducir un error en Application.java
-### asignar un valor por defecto a name
-### no poner el ";" al final
+* **introducir un error en Application.java**
+* **asignar un valor por defecto a name**
+* **no poner el ";" al final**
 
 ```
     public static void index(String name) {
@@ -86,33 +86,33 @@ Hola ${name}
 ```
 
 ## mostrar como play reporta el error
-### arreglar el error y refrescar
+* **arreglar el error y refrescar**
 
 * 2-modelos
 *******************************
 
 objetivo: mostrar cómo trabajar con Eclipse y el soporte de play para JPA
 
-### frenar el servidor - ctrl-C
+* **frenar el servidor - ctrl-C**
 
-### play eclipsify, 
+* **play eclipsify**
 
 ## explicar este mensaje
 
   ~ Use eclipsify again when you want to update eclipse configuration files.
   ~ However, it's often better to delete and re-import the project into your workspace since eclipse keeps dirty caches...
 
-### importar en eclipse
+* **importar en eclipse**
 
 ## mostrar el plugin de eclipse
 
-### iniciar la aplicación desde eclipse
+* **iniciar la aplicación desde eclipse**
 
-### pararse en la carpeta models, y hacer click en el ícono de model del plugin de play
+* **pararse en la carpeta models, y hacer click en el ícono de model del plugin de play**
 
-### create EventType 
+* **create EventType**
 
-### crear EventType model creando una nueva clase (para mostrar que el plugin no hace gran cosa...)
+* **crear EventType model creando una nueva clase (para mostrar que el plugin no hace gran cosa...)**
 
 ## no olvidarse de las anotaciones @Entity  y @ManyToOne
 
@@ -145,9 +145,9 @@ public class EventType extends Model {
 }
 ```
 
-### Modificar el controlador
+* **Modificar el controlador**
 
-### remplazar el método index por el método list
+* **remplazar el método index por el método list**
 
 controllers.Application.list
 
@@ -158,7 +158,7 @@ controllers.Application.list
     }
 ```
 
-### renombrar Application/index.html a Application/list.html, y modificar el contenido
+* **renombrar Application/index.html a Application/list.html, y modificar el contenido**
 
 views/Application/list.html
 
@@ -190,12 +190,12 @@ views/Application/list.html
 #{/else}
 ```
 
-### navegar a localhost:9000 (la aplicación ya estaba corriendo en eclipse)
+* **navegar a localhost:9000 (la aplicación ya estaba corriendo en eclipse)**
 
 ## mostrar los errores
 
-  - No datasource configured -> ### modificar application.conf
-  - Application.index action not found -> ### modificar routes file
+  - No datasource configured -> * **modificar application.conf**
+  - Application.index action not found -> * **modificar routes file**
 
 conf/routes
 
@@ -205,7 +205,7 @@ GET     /                                       Application.list
 GET     /events                                 Application.list
 ```
 
-### navegar a localhost:9000
+* **navegar a localhost:9000**
 ## mostar el mensaje: ¡No hay ningún evento!
 
 
@@ -216,11 +216,11 @@ objetivo: cargar información mediante la consola integrada y el módulo crud
 
 3.1. - consola integrada
 
-### navegar a http://localhost:9000/@db
+* **navegar a http://localhost:9000/@db**
 
 url jdbc connect: jdbc:h2:mem:play
 
-### ejecutar la siguiente sentencia sql
+* **ejecutar la siguiente sentencia sql**
 insert into eventtype( name ) values ( 'presentacion' );
 insert into eventtype( name ) values ( 'workshop' );
 select * from eventtype;
@@ -229,13 +229,13 @@ insert into event( name, type_id, place, date ) values ( 'primer evento', 1, 'lu
 insert into event( name, type_id, place, date ) values ( 'segundo evento', 2, 'lugar del segundo evento', '2011-08-25 14:30:00' );
 select * from event;
 
-### refrescar http://localhost:9000/
+* **refrescar http://localhost:9000/**
 
 3.2. - módulo crud
 
-### frenar el proyecto
+* **frenar el proyecto**
 
-### add crud module to dependencies.yml file
+* **add crud module to dependencies.yml file**
 
 /conf/dependencies.yml
 
@@ -244,7 +244,7 @@ require:
     - play -> crud
 ```
 
-### play deps
+* **play deps**
 
 ~ Resolving dependencies using /home/sas/Dropbox/Public/devel/play/apps/events/conf/dependencies.yml,
 ~
@@ -254,15 +254,15 @@ require:
 ~
 ~ Done!
 
-### play eclipsify
+* **play eclipsify**
 
-### refresh project in eclipse
+* **refresh project in eclipse**
 
 ## mostrar cómo crud se ha integrado al projecto - un módulo tiene la misma estructura que una aplicación de play
 
-### arrancar el proyecto
+* **arrancar el proyecto**
 
-### creamos los controladores CRUD, explicar la convencion Event(s), EventType(s)
+* **creamos los controladores CRUD, explicar la convencion Event(s), EventType(s)**
 
 controllers.Events
 
@@ -287,7 +287,7 @@ public class EventTypes extends CRUD {
 ```
 
 
-### importamos las rutas de crud en el archivo routes 
+* **importamos las rutas de crud en el archivo routes**
 
 conf/routes
 
@@ -295,16 +295,16 @@ conf/routes
 *		/admin									module:crud
 ```
 
-### navegamos a localhost:9000/admin
+* **navegamos a localhost:9000/admin**
 
-### damos de alta los eventos presentacion y workshop
+* **damos de alta los eventos presentacion y workshop**
 
-### implementamos toString en EventType y Event
+* **implementamos toString en EventType y Event**
 
 * 4-validaciones
 *******************************
 
-### agregamos los campos requeridos @Required en el modelo, modificar el mensaje de error
+* **agregamos los campos requeridos @Required en el modelo, modificar el mensaje de error
 
 models.Event
 
@@ -340,7 +340,7 @@ public class EventType extends Model {
 }
 ```
 
-### modificamos el formato de fecha en application.conf - prestar atención al formato!!!
+* **modificamos el formato de fecha en application.conf - prestar atención al formato!!!**
 
 date.format=dd-MM-yyyy HH:mm
 
@@ -349,7 +349,7 @@ date.format=dd-MM-yyyy HH:mm
 
 ## hablar acerca de las ventajas de un fixture, para desarrollar y principalmente para testear
 
-### crear el archivo conf/data.yml
+* **crear el archivo conf/data.yml**
 
 ## explicar cómo funciona, ejecuta el databinder
 
@@ -407,7 +407,7 @@ Event(siete):
 ```
 
 
-### crear el job que cargará la información
+* **crear el job que cargará la información**
 
 jobs.BootstrapJob
 
@@ -437,7 +437,7 @@ objetivo: mostrar cómo crear e invocar acciones
 
 6.1- borrar un evento
 
-### crear la acción Application.delete
+* **crear la acción Application.delete**
 
 controllers.Application.delete
 ```
@@ -462,9 +462,9 @@ link para borrar
 <td>#{a @Application.delete(event.id)}borrar#{/a}</td>
 ```
 
-### probarla, eliminar algunos eventos
+* **probarla, eliminar algunos eventos**
 
-### agregar el link para volver a cargar el yaml
+* **agregar el link para volver a cargar el yaml**
 
 controllers.Application
 
@@ -475,38 +475,38 @@ controllers.Application
     }
 ```
 
-### agregar el link
+* **agregar el link**
 
 ```
 #{a @loadFromYaml()}cargar desde el archivo yaml#{/a}
 ```
 
-### probarlo, eliminar algunos eventos, y volver a cargarlos
+* **probarlo, eliminar algunos eventos, y volver a cargarlos**
 
 * 7-mejorar los urls del borrado de eventos y la recarga
 *******************************
 
-### navegar a la raíz y mostrar los urls del link borrar y load data from yaml file
+* **navegar a la raíz y mostrar los urls del link borrar y load data from yaml file**
 
 ## mostrar el archivo routes
 
 ## explicar la ruta catch all
 
-### comentar la ruta catch all, refrescar el explorador y mostrar el mensaje de error
+* **comentar la ruta catch all, refrescar el explorador y mostrar el mensaje de error**
 
-### arreglar los urls en el archivo routes
+* **arreglar los urls en el archivo routes**
 
 DELETE		/event/{id}				Application.delete
 GET		/load					Application.loadFromYaml
 
 ## refrescar la página y mostrar los url como quedaron
 
-### !!! descomentar la ruta catch all
+* **!!! descomentar la ruta catch all**
 
 * 8-acciones para modificar y agregar un evento
 *******************************
 
-### crear las acciones form y save
+* **crear las acciones form y save**
 
 controllers.Action
 
@@ -531,7 +531,7 @@ controllers.Action
 	}
 ```
 
-### crear el template form.html
+* **crear el template form.html**
 
 views/Application/form.html
 
@@ -571,14 +571,14 @@ views/Application/form.html
 
 ## explicar el autobinding por convención, los nombres de los input
 
-### probarla, dar de alta algunos eventos, modificar otros
+* **probarla, dar de alta algunos eventos, modificar otros**
 
 * 9-combo de tipos de evento
 *******************************
 
 -- combo
 
-### agregar la lista de tipos de eventos
+* **agregar la lista de tipos de eventos**
 
 en Application.form y en Application.save
 
@@ -612,7 +612,7 @@ public static void loadEventTypes() {
 
 9.1 pruebas unitarias
 
-### crear una prueba unitaria para probar BootstrapJob
+* **crear una prueba unitaria para probar BootstrapJob**
 
 test app
 
@@ -679,7 +679,7 @@ public class BootstrapJobTest extends UnitTest {
 
 ## explicar qué son las pruebas funcionales
 
-### crear una prueba funcional para probar la accion delete
+* **crear una prueba funcional para probar la accion delete**
 
 DeleteEventTest.java
 
@@ -730,7 +730,7 @@ public class DeleteEventTest extends FunctionalTest {
 9.3 selenium test
 
 
-### crear una preuba de aceptación que verifique todo el proceso
+* **crear una preuba de aceptación que verifique todo el proceso**
 
 EventCrud.test.html
 
@@ -799,12 +799,12 @@ EventCrud.test.html
 #{/selenium}
 ```
 
-### FIN DE LA PRESENTACION ###
+# FIN DE LA PRESENTACION
 
-### mostrar la aplicación terminada, dónde bajar el código, etc... ###
-
+* **mostrar la aplicación terminada, dónde bajar el código, etc...**
 
 EventDelete.test.html
+
 
 ```
 #{fixture delete:'all', load:'data.yml' /}
