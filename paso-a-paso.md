@@ -1,8 +1,8 @@
 # Demo de play paso a paso
 
-## Introducción
+# Introducción
 
-# explicar el objetivo de la demo
+## objetivo de la demo
 
 mostrar la aplicación terminada
 
@@ -10,7 +10,7 @@ mostrar la aplicación terminada
 
 [http://jugardemo.herokuapp.com/login](http://jugardemo.herokuapp.com/login)
 
-# explicar los puntos que abarcará
+***
 
 1. descargar e instalar play
 
