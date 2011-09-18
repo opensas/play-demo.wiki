@@ -85,11 +85,10 @@ Hola ${name}
     }
 ```
 
-## mostrar como play reporta el error
+* **mostrar como play reporta el error**
 * **arreglar el error y refrescar**
 
-* 2-modelos
-*******************************
+## 4-modelos
 
 objetivo: mostrar cómo trabajar con Eclipse y el soporte de play para JPA
 
@@ -97,14 +96,14 @@ objetivo: mostrar cómo trabajar con Eclipse y el soporte de play para JPA
 
 * **play eclipsify**
 
-## explicar este mensaje
+* explicar este mensaje
 
   ~ Use eclipsify again when you want to update eclipse configuration files.
   ~ However, it's often better to delete and re-import the project into your workspace since eclipse keeps dirty caches...
 
 * **importar en eclipse**
 
-## mostrar el plugin de eclipse
+* mostrar el plugin de eclipse
 
 * **iniciar la aplicación desde eclipse**
 
@@ -114,7 +113,7 @@ objetivo: mostrar cómo trabajar con Eclipse y el soporte de play para JPA
 
 * **crear EventType model creando una nueva clase (para mostrar que el plugin no hace gran cosa...)**
 
-## no olvidarse de las anotaciones @Entity  y @ManyToOne
+* no olvidarse de las anotaciones @Entity  y @ManyToOne
 
 models.Event
 
@@ -192,7 +191,7 @@ views/Application/list.html
 
 * **navegar a localhost:9000 (la aplicación ya estaba corriendo en eclipse)**
 
-## mostrar los errores
+* mostrar los errores
 
   - No datasource configured -> * **modificar application.conf**
   - Application.index action not found -> * **modificar routes file**
@@ -206,15 +205,13 @@ GET     /events                                 Application.list
 ```
 
 * **navegar a localhost:9000**
-## mostar el mensaje: ¡No hay ningún evento!
+* mostar el mensaje: ¡No hay ningún evento!
 
-
-* 3-cargar los modelos
-*******************************
+## 5-cargar los modelos
 
 objetivo: cargar información mediante la consola integrada y el módulo crud
 
-3.1. - consola integrada
+5.1. - consola integrada
 
 * **navegar a http://localhost:9000/@db**
 
@@ -231,7 +228,7 @@ select * from event;
 
 * **refrescar http://localhost:9000/**
 
-3.2. - módulo crud
+5.2. - módulo crud
 
 * **frenar el proyecto**
 
@@ -258,7 +255,7 @@ require:
 
 * **refresh project in eclipse**
 
-## mostrar cómo crud se ha integrado al projecto - un módulo tiene la misma estructura que una aplicación de play
+* mostrar cómo crud se ha integrado al projecto - un módulo tiene la misma estructura que una aplicación de play
 
 * **arrancar el proyecto**
 
@@ -286,7 +283,6 @@ public class EventTypes extends CRUD {
 }
 ```
 
-
 * **importamos las rutas de crud en el archivo routes**
 
 conf/routes
@@ -301,10 +297,9 @@ conf/routes
 
 * **implementamos toString en EventType y Event**
 
-* 4-validaciones
-*******************************
+## 6-validaciones
 
-* **agregamos los campos requeridos @Required en el modelo, modificar el mensaje de error
+* **agregamos los campos requeridos @Required en el modelo, modificar el mensaje de error**
 
 models.Event
 
@@ -344,14 +339,13 @@ public class EventType extends Model {
 
 date.format=dd-MM-yyyy HH:mm
 
-* 5-fixtures
-*******************************
+## 7-fixtures
 
-## hablar acerca de las ventajas de un fixture, para desarrollar y principalmente para testear
+* hablar acerca de las ventajas de un fixture, para desarrollar y principalmente para testear
 
 * **crear el archivo conf/data.yml**
 
-## explicar cómo funciona, ejecuta el databinder
+* explicar cómo funciona, ejecuta el databinder
 
 conf/data.yml
 
@@ -406,7 +400,6 @@ Event(siete):
    date: 29-09-2011 20:00:00
 ```
 
-
 * **crear el job que cargará la información**
 
 jobs.BootstrapJob
@@ -430,12 +423,11 @@ public class BootstrapJob extends Job {
 }
 ```
 
-* 6-accion para borrar un evento y volver a cargarlos desde el archivo yaml
-*******************************
+## 8-accion para borrar un evento y volver a cargarlos desde el archivo yaml
 
 objetivo: mostrar cómo crear e invocar acciones
 
-6.1- borrar un evento
+8.1- borrar un evento
 
 * **crear la acción Application.delete**
 
@@ -447,7 +439,7 @@ controllers.Application.delete
     }
 ```
 
-## explicar que list() hace un redirect
+* explicar que list() hace un redirect
 
 Views/Application/list.html
 
@@ -483,14 +475,13 @@ controllers.Application
 
 * **probarlo, eliminar algunos eventos, y volver a cargarlos**
 
-* 7-mejorar los urls del borrado de eventos y la recarga
-*******************************
+## 9-mejorar los urls del borrado de eventos y la recarga
 
 * **navegar a la raíz y mostrar los urls del link borrar y load data from yaml file**
 
-## mostrar el archivo routes
+* mostrar el archivo routes
 
-## explicar la ruta catch all
+* explicar la ruta catch all
 
 * **comentar la ruta catch all, refrescar el explorador y mostrar el mensaje de error**
 
@@ -499,12 +490,11 @@ controllers.Application
 DELETE		/event/{id}				Application.delete
 GET		/load					Application.loadFromYaml
 
-## refrescar la página y mostrar los url como quedaron
+* refrescar la página y mostrar los url como quedaron
 
 * **!!! descomentar la ruta catch all**
 
-* 8-acciones para modificar y agregar un evento
-*******************************
+## 10-acciones para modificar y agregar un evento
 
 * **crear las acciones form y save**
 
@@ -565,18 +555,15 @@ views/Application/form.html
 #{/form}
 ```
 
-## explicar el action del form -> explicar el @@
-## explicar que es lo mismo que <form action="@{save()}">
-## explicar reverse routes
+* explicar el action del form -> explicar el @@
+* explicar que es lo mismo que <form action="@{save()}">
+* explicar reverse routes
 
-## explicar el autobinding por convención, los nombres de los input
+* explicar el autobinding por convención, los nombres de los input
 
 * **probarla, dar de alta algunos eventos, modificar otros**
 
-* 9-combo de tipos de evento
-*******************************
-
--- combo
+## 11-combo de tipos de evento
 
 * **agregar la lista de tipos de eventos**
 
@@ -586,13 +573,16 @@ final List<EventType> types = EventType.find("order by name").fetch();
 
 otra manera:
 
+```
 @Before
 public static void loadEventTypes() {
     renderArgs.put("types", EventType.find("order by name").fetch());
 }
+```
 
---
+views/Application/form.html
 
+```
 	tipo: 
 	<select name="event.type.id">
 		<option value=""${event.type==null ? ' selected' : ''}>--seleccione una opción--</option>
@@ -602,15 +592,11 @@ public static void loadEventTypes() {
 	</select><br />
 	<span>#{error 'event.type' /}</span><br /><br />
 
---
+```
 
-*
+## 12-pruebas
 
-* 9-pruebas
-*******************************
-
-
-9.1 pruebas unitarias
+12.1 pruebas unitarias
 
 * **crear una prueba unitaria para probar BootstrapJob**
 
@@ -675,9 +661,9 @@ public class BootstrapJobTest extends UnitTest {
 }
 ```
 
-9.2 pruebas funcionales
+12.2 pruebas funcionales
 
-## explicar qué son las pruebas funcionales
+* explicar qué son las pruebas funcionales
 
 * **crear una prueba funcional para probar la accion delete**
 
@@ -727,10 +713,10 @@ public class DeleteEventTest extends FunctionalTest {
 }
 ```
 
-9.3 selenium test
+12.3 selenium test
 
 
-* **crear una preuba de aceptación que verifique todo el proceso**
+* **crear una prueba de aceptación que verifique todo el proceso**
 
 EventCrud.test.html
 
