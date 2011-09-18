@@ -1,5 +1,43 @@
 # Demo de play paso a paso
 
+## Introducción
+
+# explicar el objetivo de la demo
+
+mostrar la aplicación terminada
+
+[http://jugar-demo.appspot.com/](http://jugar-demo.appspot.com/)
+
+[http://jugardemo.herokuapp.com/login](http://jugardemo.herokuapp.com/login)
+
+# explicar los puntos que abarcará
+
+1. descargar e instalar play
+
+2. crear un proyecto vacío
+
+3. saludador - mostrar cómo play resuelve un request
+
+4. modelos - soporte para JPA
+
+5. cargar los modelos - sql manager integrado y módulo de scaffolding
+
+6. validaciones
+
+7. fixtures
+
+8. accion y template para borrar un evento
+
+9. customizando las urls de las acciones
+
+10. acciones y templates para modificar y dar de alta un evento
+
+11. combo de tipos de eventos
+
+12. pruebas unitarias, funcionales y de aceptación (selenium)
+
+***
+
 ## 1. descargar e instalar play
 
 ```
