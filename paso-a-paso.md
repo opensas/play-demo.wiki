@@ -1,6 +1,6 @@
 # Demo de play paso a paso
 
-## -1. download & install play
+## 1. download & install play
 
 ```
 mkdir ~/play
@@ -10,9 +10,7 @@ unzip play-1.2.3.zip
 --copy ecplise plugin
 ```
 
-***
-
-## 0-proyecto vacio
+## 2-proyecto vacio
 
 _objetivo: mostrar la estructura de una aplicación de Play_
 
@@ -56,13 +54,12 @@ app
 * mostrar views/Application/index.html
 * mostrar views/main.html
 
-***
-
-## 1-saludador
+## 3-saludador
 
 _objetivo: mostrar cómo play! nos permite trabajar dinámicamente con nuestra aplicación_
 
-### editar Application.index.html
+* **editar Application.index.html**
+
 ```
 Hola ${name}
 ```
