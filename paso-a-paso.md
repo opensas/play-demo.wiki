@@ -483,7 +483,7 @@ Views/Application/list.html
 
 ```
 #{if flash.success}
-	${flash.succes}<br />
+	<h3>${flash.succes}</h3>
 #{/if}
 ```
 
