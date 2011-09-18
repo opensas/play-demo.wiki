@@ -1,13 +1,18 @@
 # Demo de play paso a paso
 
-## 1. download & install play
+## 1. descargar e instalar play
 
 ```
 mkdir ~/play
 cd ~/play
 wget http://download.playframework.org/releases/play-1.2.3.zip
 unzip play-1.2.3.zip
---copy ecplise plugin
+
+-- agregar el directorio de play al path
+PATH="~/play/play-1.2.3:$PATH"
+
+--copiar plugin de eclipse
+cp ~/play/play-1.2.3/support/eclipse/org.playframework.playclipse_0.7.0.jar <eclipse install>/dropins/
 ```
 
 ## 2. proyecto vacio
