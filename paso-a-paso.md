@@ -595,8 +595,8 @@ views/Application/form.html
 #{/form}
 ```
 
-* explicar el action del form -> explicar el @@
-* explicar que es lo mismo que <form action="@{save()}">
+* explicar el action del form -> explicar el '@@'
+* explicar que es lo mismo que `<form action="@{save()}">`
 * explicar reverse routes
 
 * explicar el autobinding por convención, los nombres de los input
