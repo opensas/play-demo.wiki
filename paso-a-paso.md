@@ -472,6 +472,7 @@ controllers.Application.delete
 ```
     public static void delete(Long id) {
     	Event.delete("id = ?", id);
+    	flash.success("el evento fue borrado");
     	list();
     }
 ```
