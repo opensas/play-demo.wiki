@@ -222,6 +222,8 @@ objetivo: cargar información mediante la consola integrada y el módulo crud
 url jdbc connect: jdbc:h2:mem:play
 
 * **ejecutar la siguiente sentencia sql**
+
+```
 insert into eventtype( name ) values ( 'presentacion' );
 insert into eventtype( name ) values ( 'workshop' );
 select * from eventtype;
@@ -229,6 +231,7 @@ select * from eventtype;
 insert into event( name, type_id, place, date ) values ( 'primer evento', 1, 'lugar del primer evento', '2011-08-24 10:30:00' );
 insert into event( name, type_id, place, date ) values ( 'segundo evento', 2, 'lugar del segundo evento', '2011-08-25 14:30:00' );
 select * from event;
+```
 
 * **refrescar http://localhost:9000/**
 
@@ -247,6 +250,7 @@ require:
 
 * **play deps**
 
+```
 ~ Resolving dependencies using /home/sas/Dropbox/Public/devel/play/apps/events/conf/dependencies.yml,
 ~
 ~ Installing resolved dependencies,
@@ -254,6 +258,7 @@ require:
 ~ 	modules/crud -> /home/sas/devel/opt/play-1.2.2/modules/crud
 ~
 ~ Done!
+```
 
 * **play eclipsify**
 
