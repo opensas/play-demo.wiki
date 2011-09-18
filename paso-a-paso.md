@@ -609,7 +609,9 @@ views/Application/form.html
 
 en Application.form y en Application.save
 
+```
 final List<EventType> types = EventType.find("order by name").fetch();
+```
 
 otra manera:
 
