@@ -28,7 +28,7 @@ cd jugar-demo
 play run
 ```
 
-* **navigate to http://localhost:9000/**
+* **navegar a http://localhost:9000/**
 
 * mostrar la página de bienvenida 	http://localhost:9000/
 * mostrar la documentación local 	    http://localhost:9000/@documentation
@@ -114,7 +114,7 @@ objetivo: mostrar cómo trabajar con Eclipse y el soporte de play para JPA
 
 * **pararse en la carpeta models, y hacer click en el ícono de model del plugin de play**
 
-* **create EventType**
+* **crear EventType**
 
 * **crear EventType model creando una nueva clase (para mostrar que el plugin no hace gran cosa...)**
 
