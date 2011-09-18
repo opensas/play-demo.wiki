@@ -12,8 +12,8 @@ _italic_
 
 1. ordered list
 
-> quote
+< quote
 
->> explicar
+<< explicar
 
->>> hacer
+<<< hacer
