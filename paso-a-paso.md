@@ -15,14 +15,14 @@ PATH="~/play/play-1.2.3:$PATH"
 cp ~/play/play-1.2.3/support/eclipse/org.playframework.playclipse_0.7.0.jar <eclipse install>/dropins/
 ```
 
-## 2. proyecto vacio
+## 2. crear un proyecto vacío
 
 _objetivo: mostrar la estructura de una aplicación de Play_
 
 * crear el proyecto
 
 ```
-cd /devel/apps
+cd ~/play
 play new jugar-demo
 cd jugar-demo
 play run
