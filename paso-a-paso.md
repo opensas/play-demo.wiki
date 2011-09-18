@@ -10,7 +10,7 @@ unzip play-1.2.3.zip
 --copy ecplise plugin
 ```
 
-## 2-proyecto vacio
+## 2. proyecto vacio
 
 _objetivo: mostrar la estructura de una aplicación de Play_
 
@@ -54,7 +54,7 @@ app
 * mostrar views/Application/index.html
 * mostrar views/main.html
 
-## 3-saludador
+## 3. saludador
 
 _objetivo: mostrar cómo play! nos permite trabajar dinámicamente con nuestra aplicación_
 
@@ -88,7 +88,7 @@ Hola ${name}
 * **mostrar como play reporta el error**
 * **arreglar el error y refrescar**
 
-## 4-modelos
+## 4. modelos
 
 objetivo: mostrar cómo trabajar con Eclipse y el soporte de play para JPA
 
@@ -207,7 +207,7 @@ GET     /events                                 Application.list
 * **navegar a localhost:9000**
 * mostar el mensaje: ¡No hay ningún evento!
 
-## 5-cargar los modelos
+## 5. cargar los modelos
 
 objetivo: cargar información mediante la consola integrada y el módulo crud
 
@@ -297,7 +297,7 @@ conf/routes
 
 * **implementamos toString en EventType y Event**
 
-## 6-validaciones
+## 6. validaciones
 
 * **agregamos los campos requeridos @Required en el modelo, modificar el mensaje de error**
 
@@ -339,7 +339,7 @@ public class EventType extends Model {
 
 date.format=dd-MM-yyyy HH:mm
 
-## 7-fixtures
+## 7. fixtures
 
 * hablar acerca de las ventajas de un fixture, para desarrollar y principalmente para testear
 
@@ -423,7 +423,7 @@ public class BootstrapJob extends Job {
 }
 ```
 
-## 8-accion para borrar un evento y volver a cargarlos desde el archivo yaml
+## 8. accion para borrar un evento y volver a cargarlos desde el archivo yaml
 
 objetivo: mostrar cómo crear e invocar acciones
 
@@ -475,7 +475,7 @@ controllers.Application
 
 * **probarlo, eliminar algunos eventos, y volver a cargarlos**
 
-## 9-mejorar los urls del borrado de eventos y la recarga
+## 9. mejorar los urls del borrado de eventos y la recarga
 
 * **navegar a la raíz y mostrar los urls del link borrar y load data from yaml file**
 
@@ -494,7 +494,7 @@ GET		/load					Application.loadFromYaml
 
 * **!!! descomentar la ruta catch all**
 
-## 10-acciones para modificar y agregar un evento
+## 10. acciones para modificar y agregar un evento
 
 * **crear las acciones form y save**
 
@@ -563,7 +563,7 @@ views/Application/form.html
 
 * **probarla, dar de alta algunos eventos, modificar otros**
 
-## 11-combo de tipos de evento
+## 11. combo de tipos de evento
 
 * **agregar la lista de tipos de eventos**
 
@@ -594,7 +594,7 @@ views/Application/form.html
 
 ```
 
-## 12-pruebas
+## 12. pruebas
 
 12.1 pruebas unitarias
 
