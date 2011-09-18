@@ -36,8 +36,6 @@ mostrar la aplicación terminada
 
 12. pruebas unitarias, funcionales y de aceptación (selenium)
 
-***
-
 ## 1. descargar e instalar play
 
 ```
