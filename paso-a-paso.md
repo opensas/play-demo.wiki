@@ -525,8 +525,10 @@ controllers.Application
 
 * **arreglar los urls en el archivo routes**
 
+```
 DELETE		/event/{id}				Application.delete
 GET		/load					Application.loadFromYaml
+```
 
 * refrescar la página y mostrar los url como quedaron
 
