@@ -468,6 +468,7 @@ objetivo: mostrar cómo crear e invocar acciones
 * **crear la acción Application.delete**
 
 controllers.Application.delete
+
 ```
     public static void delete(Long id) {
     	Event.delete("id = ?", id);
