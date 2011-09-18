@@ -313,21 +313,36 @@ conf/routes
 models.Event
 
 ```
+package models;
+
+import java.util.Date;
+
+import javax.persistence.Entity;
+import javax.persistence.ManyToOne;
+
+import play.data.validation.Required;
+import play.db.jpa.Model;
+
 @Entity
 public class Event extends Model {
 
-	@Required(message="debe ingresar el nombre del evento")
-	public String name;
-	
-	@Required(message="debe seleccionar el tipo de evento")
-	@ManyToOne
-	public EventType type;
-	
-	@Required(message="debe ingresar el lugar del evento")
-	public String place;
-	
-	@Required(message="debe ingresar la fecha del evento")
-	public Date date;
+    @Required(message="debe ingresar el nombre del evento")
+    public String name;
+
+    @Required(message="debe seleccionar el tipo de evento")
+    @ManyToOne
+    public EventType type;
+
+    @Required(message="debe ingresar el lugar del evento")
+    public String place;
+
+    @Required(message="debe ingresar la fecha del evento")
+    public Date date;
+
+    @Override
+    public String toString() {
+        return name;
+    }
 	
 }
 ```
@@ -335,11 +350,23 @@ public class Event extends Model {
 models.EventType
 
 ```
+package models;
+
+import javax.persistence.Entity;
+
+import play.data.validation.Required;
+import play.db.jpa.Model;
+
 @Entity
 public class EventType extends Model {
-   
-	@Required(message="debe ingresar el nombre del tipo de evento")
-	public String name;
+
+    @Required(message="debe ingresar el nombre del tipo de evento")
+    public String name;
+
+    @Override
+    public String toString() {
+        return name;
+    }
 	
 }
 ```
