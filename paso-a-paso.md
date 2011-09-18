@@ -640,6 +640,8 @@ views/Application/form.html
 
 12.1 pruebas unitarias
 
+* frenar el proyecto, arrancarlo en modo prueba, y mostrar la consola de pruebas
+
 * **crear una prueba unitaria para probar BootstrapJob**
 
 test app
