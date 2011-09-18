@@ -206,7 +206,6 @@ conf/routes
 ```
 # Home page
 GET     /                                       Application.list
-GET     /events                                 Application.list
 ```
 
 * **navegar a localhost:9000**
