@@ -2,7 +2,7 @@
 
 Play-demo is a [play! framework](http://www.playframework.org/) project built for demoing play's capabilities and to provide a detailed step-by-step guide to get you up and running with play framework.
 
-The demo application is up and running in [google application engine](http://code.google.com/appengine/) at [http://jugar-demo.appspot.com/](http://jugar-demo.appspot.com/) and in [heroku](http://www.heroku.com/) at [http://jugardemo.herokuapp.com/](http://jugardemo.herokuapp.com/), for you to try it online.
+The demo application is up and running in [google application engine](http://code.google.com/appengine/) at [http://jugar-demo.appspot.com/](http://jugar-demo.appspot.com/) and in [heroku](http://www.heroku.com/) at [http://jugar-demo.herokuapp.com/](http://jugar-demo.herokuapp.com/), for you to try it online.
 
 This project is hosted here, on github, for anyone to study, learn and improve.
 
@@ -65,7 +65,7 @@ How to protect pages and allow certain actions only to authenticated users.
 
 In this step we will see how to prepare your application to support different languages.
 
-[[Step 12 - testing it all]] **TO DO!!!**
+[[Step 12 - testing it all]]
 
 We will see how to build automated tests.
 
