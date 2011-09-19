@@ -819,18 +819,16 @@ EventCrud.test.html
 	assertTextPresent('debe ingresar el lugar del evento')
 	assertTextPresent('debe ingresar la fecha del evento')
 	
-	type('event.name', 'nuevo evento')
+    type('event.name', 'nuevo evento')
 	
-	select( 'event.type.id', 'label=workshop')
+    select( 'event.type.id', 'label=workshop')
 	
-	type('event.type.id', 'nuevo evento') ???
+    type('event.place', 'lugar del nuevo evento')
 	
-	type('event.place', 'lugar del nuevo evento')
+    # test date format
+    type('event.date', '10-25-2011 18:30')
 	
-	# test date format
-	type('event.date', '10-25-2011 18:30')
-	
-	clickAndWait('css=input[type="submit"]')
+    clickAndWait('css=input[type="submit"]')
 
     assertTextPresent('se han encontrado errores')
     assertTextNotPresent('debe ingresar el nombre del evento')
