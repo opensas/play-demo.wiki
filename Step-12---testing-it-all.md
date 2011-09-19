@@ -8,7 +8,7 @@ git clone git@github.com:opensas/play-demo.git
 git checkout origin/12-testing_it_all
 ```
 
-## Unit tests
+## Testing your app
 
 Play framework comes with an integrated test suite, and it support three types of tests: [unit tests](http://www.playframework.org/documentation/latest/test#Unittest), [functional tests](http://www.playframework.org/documentation/latest/test#Functionaltest) and [aceptance tests](http://www.playframework.org/documentation/1.2.3/test#Seleniumtest).
 
@@ -29,6 +29,46 @@ conf/application.conf
 ```
 
 Here we specified that the language to use in test mode will be english.
+
+## Creating testing data
+
+Before running your test, you have to make sure you count with a known set of data. Create the following file:
+
+test: data-test.yml
+
+```
+EventType(presentation):
+   name: presentation
+
+EventType(workshop):
+   name: workshop
+
+Event(first):
+   name: Drools and jBPM5
+   type: presentation
+   place: 64 rue Taitbout, PARIS
+   date: 06-17-2011 9:00:00
+
+Event(second):
+   name: Search Engines
+   type: presentation
+   place: One Brattle Square, Cambridge
+   date: 06-23-2011 18:30:00
+
+Event(Third):
+   name: Scale the Everest with Scala
+   type: presentation
+   place: One Brattle Square, Cambridge
+   date: 04-08-2011 20:00:00
+
+Event(Fourth):
+   name: Play! framework, a java web framework for non-purists
+   type: workshop
+   place: 64 rue Taitbout, PARIS
+   date: 08-25-2012 20:00:00
+```
+
+## Unit tests
 
 Now we'll create a unit test to test our helper function _dateDiff_.
 
