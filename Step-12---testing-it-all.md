@@ -155,7 +155,7 @@ public class DeleteEventTest extends FunctionalTest {
 	@Before
 	public void deleteModels() {
 		Fixtures.deleteAllModels();
-		Fixtures.loadModels("data.yml");
+		Fixtures.loadModels("data-test.yml");
 	}
 
     @Test
@@ -203,22 +203,22 @@ test: EventCrud.test.html
 
     clickAndWait('css=button[type="submit"]')
 
-	assertTextPresent('Oops! Errors detected')
-	assertTextPresent('You have to complete the event\'s name.')
+    assertTextPresent('Oops! Errors detected')
+    assertTextPresent('You have to complete the event\'s name.')
     assertTextPresent('You have to select the type of the event.')
-	assertTextPresent('You have to complete the event\'s place')
-	assertTextPresent('You have to complete the event\'s date.')
+    assertTextPresent('You have to complete the event\'s place')
+    assertTextPresent('You have to complete the event\'s date.')
 	
-	type('event.name', 'new event')
+    type('event.name', 'new event')
 	
-	select( 'event.type.id', 'label=workshop')
+    select( 'event.type.id', 'label=workshop')
 	
-	type('event.place', 'event\'s place')
+    type('event.place', 'event\'s place')
 	
-	# test date format
-	type('event.date', '25-10-2011 18:30')
+    # test date format
+    type('event.date', '25-10-2011 18:30')
 	
-	clickAndWait('css=button[type="submit"]')
+    clickAndWait('css=button[type="submit"]')
 
     assertTextPresent('Oops! Errors detected')
     assertTextNotPresent('You have to complete the event\'s name.')
@@ -236,17 +236,16 @@ test: EventCrud.test.html
     assertTextPresent('event successfully saved!')
     assertTextPresent('new event')
 	
-	# edito el evento recién creado
-	clickAndWait('xpath=//a[text()="new event"]')
+    # edit the newly created event
+    clickAndWait('xpath=//a[text()="new event"]')
 	
-	type('event.name', 'new event modified')
-	clickAndWait('css=button[type="submit"]')
+    type('event.name', 'new event modified')
+    clickAndWait('css=button[type="submit"]')
 	
     assertTextPresent('event successfully saved!')
     assertTextPresent('new event modified')
         
-    # elimino el evento recién creado
-
+    # delete the newly create event
     click('xpath=//a[text()="new event modified"]/../..//a/img/..')
     waitForTextNotPresent('new event modified')
     assertTextNotPresent('new event modified')
@@ -277,7 +276,6 @@ test: EventDelete.test.html
     click('xpath=//a[text()="Search Engines"]/../..//a/img/..')
     waitForTextNotPresent('Search Engines')
 
-
     // Delete Drools and jBPM5
     assertTextPresent('Drools and jBPM5')
     click('xpath=//a[text()="Drools and jBPM5"]/../..//a/img/..')
@@ -288,9 +286,6 @@ test: EventDelete.test.html
     click('xpath=//a[text()="Scale the Everest with Scala"]/../..//a/img/..')
     waitForTextNotPresent('Scale the Everest with Scala')
     
-    // delete the next 3 events
-	// click('xpath=//a/img/..')
-
     open('/')
     assertNotTitle('Application error')
 
@@ -307,6 +302,19 @@ test: EventDelete.test.html
 #{/selenium}
 ```
 
+## Running your tests from the command line
+
+If you are planning to integrate your tests with a continuous integration server, you can run all your tests with the command line `play autotest`. The results of the test will be at the _test-results_ folder.
+
+## More information on testing
+
+Here you have an article about the [insight of the test runner](http://www.devinprogress.info/2011/04/how-play-framework-test-runner-works.html).
+
+[Play's documentation on testing](http://www.playframework.org/documentation/latest/test)
+
+[Cobertura test module](http://www.playframework.org/modules/cobertura)
+
+[Mockito play module](http://www.playframework.org/modules/mockito)
 
 
 
