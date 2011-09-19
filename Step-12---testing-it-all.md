@@ -314,7 +314,7 @@ More over, Guillaume Bort, the creator of play framework, developed a lightweigh
 
 [Selenium command reference](http://release.seleniumhq.org/selenium-core/1.0/reference.html)
 
-Here you have an article about the [insight of the test runner](http://www.devinprogress.info/2011/04/how-play-framework-test-runner-works.html).
+[How the play framework test runner works](http://www.devinprogress.info/2011/04/how-play-framework-test-runner-works.html).
 
 [Play's documentation on testing](http://www.playframework.org/documentation/latest/test)
 
