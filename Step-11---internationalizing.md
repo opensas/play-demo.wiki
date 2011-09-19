@@ -255,6 +255,127 @@ views/main.html
 [...]
 ```
 
+## Dealing internationalizing dates
+
+In the application.conf file we will specify the date format for each supported locale
+
+conf/application.conf
+
+```
+# i18n
+# ~~~~~
+# Define locales used by your application.
+# You can then place localized messages in conf/messages.{locale} files
+application.langs=en,es
+
+# Date format
+# ~~~~~
+date.format=MM-dd-yyyy
+date.format.en=MM-dd-yyyy HH:mm
+date.format.es=dd-MM-yyyy HH:mm
+```
+
+Then in the templates, we will use the .format() method to format each date according to the corresponding format:
+
+views/list.html
+
+```
+[...]
+           <td>${event.type.name}</td>
+            <td>${event.place}</td>
+            <td>${event?.date?.format()}</td>
+[...]
+```
+
+views/form.html
+
+```
+[...]
+	        #{input name:'event.date', label:'event.date', 
+	            value:event.date?.format(), 
+	            help:'event.date.tip' 
+	        /}     
+[...]
+```
+
+We will also use the _lang_ variable in form.html template. to tell the date picker which format to use
+
+views/form.html
+
+```
+[...]
+<script type="text/javascript">
+    $.datepicker.setDefaults($.datepicker.regional['${lang}']);
+    $('#event\\.date').datetimepicker( {
+        hour: 18,
+[...]
+```
+
+## Internationalizing the dateDiff helper function
+
+The dateDiff helper function retrieved the time between two dates in a human readable fashion. We just have to get the translation of each item (year, month, day, hour, minute, second) from the corresponding message file. Notice how we also deal with the singular and plural form of each word.
+
+```
+package lib.utils;
+
+import java.util.Date;
+
+import org.joda.time.Period;
+
+import play.i18n.Messages;
+
+public class DateHelper {
+
+	public static String dateDiff(final Date begin, final Date end)  {
+		
+		final Period p = new Period(begin.getTime(), end.getTime());
+	
+		String message =
+			    addTime(p.getYears(), "dateHelper.year") +
+			    addTime(p.getMonths(), "dateHelper.month") +
+			    addTime(p.getDays() + (p.getWeeks()*7), "dateHelper.day") +
+			    addTime(p.getHours(), "dateHelper.hour") +
+			    addTime(p.getMinutes(), "dateHelper.minute") +
+			    addTime(p.getSeconds(), "dateHelper.second");
+		
+		message = message.replaceAll(", $", "");
+		
+		return message;
+	}
+
+	private static String addTime(final Integer time, final String period, final String periods) {
+		if (time==0) return "";
+		
+		String periodLocalized = Messages.get(period);
+		String periodsLocalized = Messages.get(periods);
+		
+		return String.valueOf(time) + " " + (time==1 ? periodLocalized : periodsLocalized) + ", ";
+	}
+	private static String addTime(final Integer time, final String period) {
+		return addTime(time, period, period + "s");
+	}
+	
+	// non instantiable class
+	private DateHelper() {
+		throw new AssertionError();
+	}
+}
+```
+
+## Testing it
+
+To test it, just open a browser and set it's language to spanish / english to see the changes. In firefox you have to click on _Edit, Preferences, Content, and Choose your prefered language for shoing pages_. On Chrome click on Preferences, Under the Hood, Languages and Spell-checker Settings and select the prefered languages.
+
+More info on internationalizing your play! framework applications:
+
+[How to localize play framework applications](http://www.lunatech-research.com/archives/2010/04/12/how-localise-play-framework-web-application)
+
+[Chapter on Internationalization from play documentation](http://www.playframework.org/documentation/latest/i18n)
+
+[Internationalizing play YABE application example](http://www.playframework.org/documentation/latest/guide12)
+
+[Setting the date format in application.conf](http://www.playframework.org/documentation/latest/configuration#date.format)
+
 ***
 
 Now we are going to [[Step 12 - testing it all]].
