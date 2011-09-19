@@ -306,6 +306,8 @@ test: EventDelete.test.html
 
 If you are planning to integrate your tests with a continuous integration server, you can run all your tests with the command line `play autotest`. The results of the test will be at the _test-results_ folder.
 
+More over, Guillaume Bort, the creator of play framework, developed a lightweight integration server with play. [Here](http://groups.google.com/group/play-framework/browse_thread/thread/be9f760a33aaa50f/c205d73336df7819?lnk=raot)'s the announcement on google group list, and it's being used with the play! framework project itself, you can check it at [http://integration.playframework.org/](http://integration.playframework.org/).
+
 ## More information on testing
 
 Here you have an article about the [insight of the test runner](http://www.devinprogress.info/2011/04/how-play-framework-test-runner-works.html).
@@ -315,16 +317,6 @@ Here you have an article about the [insight of the test runner](http://www.devin
 [Cobertura test module](http://www.playframework.org/modules/cobertura)
 
 [Mockito play module](http://www.playframework.org/modules/mockito)
-
-
-
-
-
-
-
-
-
-
 
 ***
 
