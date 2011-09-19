@@ -61,7 +61,7 @@ In this step we will see how our user can authenticate themselves using facebook
 
 How to protect pages and allow certain actions only to authenticated users.
 
-[[Step 11 - internationalizing]] **TO DO!!!**
+[[Step 11 - internationalizing]] 
 
 In this step we will see how to prepare your application to support different languages.
 
