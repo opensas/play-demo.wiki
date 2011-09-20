@@ -156,7 +156,7 @@ git push heroku master
 
 > Always before deploying you have to commit your changes on the master branch
 
-Now you can point your browser to _http://afternoon-dusk-4670.herokuapp.com_ or just issue `heroku open`and let heroku do that for you.
+Now you can point your browser to _http://afternoon-dusk-4670.herokuapp.com_ or just issue `heroku open` to let heroku do that for you.
 
 ## Changing the application name
 
@@ -164,10 +164,10 @@ It's highly probable that you won't like _afternoon-dusk-4670_, so navigate to [
 
 ```
 afternoon-dusk-4670 renamed to play-demo-test.
-Existing git checkouts must be [updated](devcenter.heroku.com/articles/renaming-apps#manually_updating_a_git_remote).
+Existing git checkouts must be updated.
 ```
 
-So you'll have to issue:
+Follow [these](devcenter.heroku.com/articles/renaming-apps#manually_updating_a_git_remote) instructions:
 
 ```
 git remote rm heroku
@@ -175,8 +175,6 @@ git remote add heroku git@heroku.com:jugar-demo-test.git
 ```
 
 Now you can check you app at http://play-demo-test.herokuapp.com
-
-
 
 ## More info at
 
