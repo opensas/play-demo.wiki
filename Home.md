@@ -69,7 +69,7 @@ In this step we will see how to prepare your application to support different la
 
 We will see how to build automated tests.
 
-[[Step 13 - deploy to heroku]] **TO DO!!!**
+[[Step 13 - deploy to heroku]]
 
 Deploying our app to heroku's cloud computing platform.
 
