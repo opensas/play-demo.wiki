@@ -1,6 +1,6 @@
 # Step 13 - deploy to heroku
 
-_Purpose: in this step we will see how to deploy you app to heorku's cloud computing platform._
+_Purpose: in this step we will see how to deploy you app to heroku's cloud computing platform._
 
 ```
 cd ~/devel/apps
@@ -123,12 +123,6 @@ git commit -m init
  create mode 100644 test/ApplicationTest.java
  create mode 100644 test/BasicTest.java
  create mode 100644 test/data.yml
-```
-
-Finally run the app in production mode to test it
-
-```
-play run --%production
 ```
 
 ## Create a new app on Heroku:
