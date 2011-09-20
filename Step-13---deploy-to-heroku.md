@@ -154,7 +154,7 @@ Now you can point your browser to _http://afternoon-dusk-4670.herokuapp.com_ or 
 
 ## Changing the application name
 
-It's highly probable that you won't like _afternoon-dusk-4670_, so navigate to [https://api.heroku.com/myapps](https://api.heroku.com/myapps), click on _afternoon-dusk-4670_, and change it's name to _play-demo-test. The followgin message will appear:
+It's highly probable that you won't like _afternoon-dusk-4670_, so navigate to [https://api.heroku.com/myapps](https://api.heroku.com/myapps), click on _afternoon-dusk-4670_, and change it's name to _play-demo-test_. The following message will appear:
 
 ```
 afternoon-dusk-4670 renamed to play-demo-test.
@@ -165,7 +165,7 @@ Follow [these](devcenter.heroku.com/articles/renaming-apps#manually_updating_a_g
 
 ```
 git remote rm heroku
-git remote add heroku git@heroku.com:jugar-demo-test.git
+git remote add heroku git@heroku.com:play-demo-test.git
 ```
 
 Now you can check you app at http://play-demo-test.herokuapp.com
