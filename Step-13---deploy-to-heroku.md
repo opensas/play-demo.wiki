@@ -182,6 +182,19 @@ We'll have to make a couple of changes so that our app con work flawlessly on he
 
 ```
 heroku info
+=== play-demo-test
+Web URL:        http://play-demo-test.herokuapp.com/
+Git Repo:       git@heroku.com:play-demo-test.git
+Dynos:          0
+Workers:        0
+Repo size:      42M
+Slug size:      26M
+Stack:          cedar
+Data size:      (empty)
+Addons:         Basic Logging, Basic Release Management, Shared Database 5MB
+Owner:          opensas@gmail.com
+```
+
 
 
  
