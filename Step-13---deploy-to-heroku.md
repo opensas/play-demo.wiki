@@ -187,7 +187,60 @@ Stack:          cedar
 Data size:      (empty)
 Addons:         Basic Logging, Basic Release Management, Shared Database 5MB
 Owner:          opensas@gmail.com
+
+heroku config
+DATABASE_URL        => postgres://xxx:yyyy@zzz/wwww
+JAVA_OPTS           => -Xmx384m
+PATH                => .play:.tools:/usr/local/bin:/usr/bin:/bin
+PLAY_OPTS           => --%prod -Dprecompiled=true
+SHARED_DATABASE_URL => postgres://xxx:yyyy@zzz/wwww
+
+heroku releases
+Rel   Change                          By                    When
+----  ----------------------          ----------            ----------
+v5    Deploy a4776ec                  opensas@gmail.com     8 minutes ago            
+v4    Config add PLAY_OPTS, PATH, ..  opensas@gmail.com     8 minutes ago
 ```
+
+and the most important command **heroku logs**. This command will let us inspect heroku's execution logs. We will have to study them carefully to see what's going on on the server. For example. here's the output when we try to execute BootstrapJob.
+
+```
+heroku logs
+...
+2011-09-20T14:05:40+00:00 app[web.1]: 14:05:40,511 ERROR ~ ERROR: current transaction is aborted, commands ignored until end of transaction block
+2011-09-20T14:05:40+00:00 app[web.1]: 14:05:40,511 ERROR ~ While deleting class models.Event instances
+2011-09-20T14:05:40+00:00 app[web.1]: javax.persistence.PersistenceException: org.hibernate.exception.GenericJDBCException: could not execute update query
+2011-09-20T14:05:40+00:00 app[web.1]: 	at 
+...
+p[web.1]: 	at play.test.Fixtures.delete(Fixtures.java:72)
+```
+
+## Locally installing postgresql
+
+Most modifications you'll have to make to your app comes from the fact that Heroku uses postgresql database. So you should install postgresql on your workstation to be able to spot problem when developing the app.
+
+Follow [this](https://help.ubuntu.com/8.04/serverguide/C/postgresql.html) guide to install postgresql on ubuntu, or just issue
+
+```
+sudo apt-get install postgresql pgadmin3
+```
+
+Run pgadmin and create a play-demo database and a play-demo-account account, with full permissions to that db.
+
+Then modify application.conf to use that database:
+
+```
+```
+
+It is also a good idea to enable sql statements debug on play. Edit application.conf file an uncomment the following line
+
+conf/application.con
+
+```
+# Debug SQL statements (logged using DEBUG level):
+jpa.debugSQL=true
+```
+
 
 
 
