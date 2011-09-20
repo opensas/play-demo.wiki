@@ -176,6 +176,16 @@ git remote add heroku git@heroku.com:jugar-demo-test.git
 
 Now you can check you app at http://play-demo-test.herokuapp.com
 
+## Trouble shooting heroku
+
+We'll have to make a couple of changes so that our app con work flawlessly on heroku. For that purpose we'll first see a few commands that will let us deal with heroku.
+
+```
+heroku info
+
+
+ 
+
 ## More info at
 
 http://devcenter.heroku.com/articles/play
