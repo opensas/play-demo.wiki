@@ -10,13 +10,13 @@ git checkout origin/13-deploy_to_heroku
 
 ## Creating an account at heroku
 
-Creating an account at heroku is really easy. Go to [Heroku homepage](http://www.heroku.com) and click on [signup](http://www.heroku.com/signup) to create a new account and then enter a valid email address.
+Creating an account at heroku is really easy. Go to [Heroku homepage](http://www.heroku.com) and click on [signup](http://www.heroku.com/signup) to create a new account, enter a valid email address and just follow the instructions you'll be receiving by mail.
 
-## setup heroku command line tools
+## Setup heroku command line tools
 
-follow [these instructions](http://toolbelt.herokuapp.com/linux/readme) to add heroku tools on linux.
+Follow [these instructions](http://toolbelt.herokuapp.com/linux/readme) to add heroku tools on linux.
 
-On ubuntu, execute the following command to add heroku's repository
+On ubuntu, execute the following commands to add heroku's repository
 
 ```
 sudo apt-add-repository 'deb http://toolbelt.herokuapp.com/ubuntu ./'
@@ -41,7 +41,7 @@ heroku update
 -----> Updating to latest client... done
 ```
 
-## authenticate with heroku
+## Authenticate with heroku
 
 At the command line, issue the following commands
 
@@ -63,13 +63,15 @@ Generating new SSH public key.
 Uploading ssh public key /home/sas/.ssh/id_rsa.pub
 ```
 
-## prepare your app for heroku - initialize the git repo
+> To manually setup you public/private keys, see the _Setup Up ssh keys_ in [this article](http://help.github.com/linux-set-up-git/).
 
-In order to work with heroku, first you have to create a git file.
+## Prepare your app for heroku - initialize the git repo
+
+In order to work with heroku, first you have to create a git repository.
 
 > You will have to install git on you development station. In ubuntu is as easy as `sudo apt-get install git`. Have a look at github documentation for [linux](http://help.github.com/linux-set-up-git/) and [windows](http://help.github.com/win-set-up-git/) instructions.
 
-First of all, make sure you are at the root of your application. Then create a .gitignore file. Here you have a handy [play .gitignore template](http://www.playframework.org/community/snippets/15)
+First of all, make sure you are at the root of your application. Then create a .gitignore file. Here you have a handy [play .gitignore template file](http://www.playframework.org/community/snippets/15).
 
 .gitignore
 
@@ -92,13 +94,13 @@ eclipse
 server.pid
 ```
 
-Now run the app in _production mode_ to test it
+Now run the app in _production mode_ to test it.
 
 ```
 play run --%production
 ```
 
-And then create the git repo and issue an initial commit
+And then create the git repo and issue an initial commit.
 
 ```
 git init
@@ -125,7 +127,7 @@ git commit -m init
  create mode 100644 test/data.yml
 ```
 
-## Create a new app on Heroku:
+## Create a new app on Heroku
 
 Now we'll create the new app on heroku
 
@@ -138,26 +140,26 @@ Git remote heroku added
 
 > Heroku will automatically pick a name for you application in this case it was _afternoon-dusk-4670_.
 
-And will issue our initial deploy:
+And we will issue our initial deploy:
 
 ```
 git push heroku master
 ```
 
-**That's it! A deploy to heroku is just a git push away...**
+**That's it! A deploy to heroku it's just a git push...**
 
-> When pushing to git, you'll have to enter you password to the private key created in ~/.ssh, do not confuse with your heroku key.
+> When pushing to git, you'll have to enter the password of the private key created in ~/.ssh, do not confuse with your heroku password.
 
 > Always before deploying you have to commit your changes on the master branch
 
-Now you can point your browser to _http://afternoon-dusk-4670.herokuapp.com_ or just issue `heroku open` to let heroku do that for you.
+Now you can point your browser to http://afternoon-dusk-4670.herokuapp.com or just issue `heroku open` to let heroku do that for you.
 
 ## Changing the application name
 
-It's highly probable that you won't like _afternoon-dusk-4670_, so navigate to [https://api.heroku.com/myapps](https://api.heroku.com/myapps), click on _afternoon-dusk-4670_, and change it's name to _play-demo-test_. The following message will appear:
+It's highly probable that you won't like _afternoon-dusk-4670_, so navigate to [https://api.heroku.com/myapps](https://api.heroku.com/myapps), click on _afternoon-dusk-4670_, and change it's name to _jugar-demo_. The following message will appear:
 
 ```
-afternoon-dusk-4670 renamed to play-demo-test.
+afternoon-dusk-4670 renamed to jugar-demo.
 Existing git checkouts must be updated.
 ```
 
@@ -165,10 +167,10 @@ Follow [these](devcenter.heroku.com/articles/renaming-apps#manually_updating_a_g
 
 ```
 git remote rm heroku
-git remote add heroku git@heroku.com:play-demo-test.git
+git remote add heroku git@heroku.com:jugar-demo.git
 ```
 
-Now you can check you app at http://play-demo-test.herokuapp.com
+Now you can check your app at http://jugar-demo.herokuapp.com
 
 ## Trouble shooting heroku
 
@@ -177,7 +179,7 @@ We'll have to make a couple of changes so that our app con work flawlessly on he
 ```
 heroku info
 === play-demo-test
-Web URL:        http://play-demo-test.herokuapp.com/
+Web URL:        http://jugar-demo.herokuapp.com/
 Git Repo:       git@heroku.com:play-demo-test.git
 Dynos:          0
 Workers:        0
@@ -202,7 +204,7 @@ v5    Deploy a4776ec                  opensas@gmail.com     8 minutes ago
 v4    Config add PLAY_OPTS, PATH, ..  opensas@gmail.com     8 minutes ago
 ```
 
-and the most important command **heroku logs**. This command will let us inspect heroku's execution logs. We will have to study them carefully to see what's going on on the server. For example. here's the output when we try to execute BootstrapJob.
+And the most important command **heroku logs**. This command will let us inspect heroku's execution logs. We will have to study them carefully to see what's going on on the server. For example, here's the output when we try to execute BootstrapJob.
 
 ```
 heroku logs
@@ -229,22 +231,22 @@ Run pgadmin and create a play-demo database and a play-demo-account account, wit
 
 ```
 -- create database
-CREATE DATABASE "play-demo"
+CREATE DATABASE "jugar-demo"
   WITH ENCODING='UTF8'
        CONNECTION LIMIT=-1;
 
--- create a new group role play-demo-role
-CREATE ROLE "play-demo-role"
+-- create a new group role jugar-demo-role
+CREATE ROLE "jugar-demo-role"
    VALID UNTIL 'infinity';
 
--- create a new login role play-demo-login with password: play-demo-pass
--- and in role membership add play-demo-role
-CREATE ROLE "play-demo-login" LOGIN ENCRYPTED PASSWORD 'md577e4b34d0ac90d3047950899a76fb04f'
+-- create a new login role jugar-demo-login with password: play-demo-pass
+-- and in role membership add jugar-demo-role
+CREATE ROLE "jugar-demo-login" LOGIN ENCRYPTED PASSWORD 'md577e4b34d0ac90d3047950899a76fb04f'
    VALID UNTIL 'infinity';
-GRANT "play-demo-role" TO "play-demo-login";
+GRANT "jugar-demo-role" TO "jugar-demo-login";
 
 -- grant permissions to play-demo-role on play-demo database
-GRANT ALL ON DATABASE "play-demo" TO GROUP "play-demo-role";
+GRANT ALL ON DATABASE "jugar-demo" TO GROUP "jugar-demo-role";
 ```
 
 Now you'll have to modify your application.conf to change the database we are using on development and production mode. So comment the db=mem line, add our local database configuration, and set the prod configuration to point to the environment variable SHARED_DATABASE_URL.
@@ -261,9 +263,9 @@ Your application.conf file should be like this:
 
 # local development configuration
 # If you need a full JDBC configuration use the following :
-db.url=jdbc:postgresql:play-demo
+db.url=jdbc:postgresql:jugar-demo
 db.driver=org.postgresql.Driver
-db.user=play-demo-login
+db.user=jugar-demo-login
 db.pass=play-demo-pass
 ```
 
@@ -282,9 +284,7 @@ conf/application.con
 jpa.debugSQL=true
 ```
 
-Now start your app and check the console output:
-
-You should see the following line
+Now start your app and check the console output, you should see the following line:
 
 ```
 11:40:12,742 INFO  ~ Connected to jdbc:postgresql:play-demo
@@ -297,7 +297,7 @@ You should see the following line
 11:40:18,507 ERROR ~ ERROR: syntax error at or near "User"
 ```
 
-Just put the table name between apostrophes "" so that postgresql can refer to the table. Add the @Table annotation to User model.
+Just put the table name between quotation marks "" so that postgresql can refer to the table. Add the @Table annotation to User model like this:
 
 models.User
 
@@ -321,7 +321,7 @@ When executing the BootstrapJob for the first time everything works fine, but th
 javax.persistence.PersistenceException: org.hibernate.exception.ConstraintViolationException: could not execute update query
 ```
 
-When it tries to delete the EventTypes, if finds Events associated with them.
+Postgresql can't delete EventTypes because there are Events associated with them.
 
 Just modify BootstrapJob to delete the Entities in an order that prevents foreign key violation from happening. And at the same time will add some logging.
 
@@ -345,7 +345,7 @@ Now start the app again and reload the events from the yaml file a couple of tim
 
 ## Flash info at regular intervals
 
-Our app will be on the cloud running, for everyone to create and update events. We don't want to run out of events, so will schedule a job to recreate data every 30 minutes. It's very easy to do that with play, jue add the _@Every_ annotation to the job.
+Our app will be on running to the cloud, for everyone to create and update events. We don't want to run out of events, so will schedule a job to recreate data every 30 minutes. Play supports [scheduled jobs](http://www.playframework.org/documentation/latest/jobs#aScheduledjoba), so we'll just have to add the _@Every_ annotation to the job.
 
 lib.utils.BootstrapJob
 
@@ -375,7 +375,7 @@ views/Application/list.html
 [...]
 ```
 
-And of course, define _event.flashData_ in messages.en and any other locale you support.
+And of course, we'll have define _event.flashData_ in messages.en and any other locale you support.
 
 conf/messages.en
 
@@ -405,14 +405,14 @@ git status
 #	modified:   conf/messages.es
 ```
 
-add every file to the next commit
+Stage every changed file and commit commit.
 
 ```
 git add .
 git commit -m "troubleshooted heroku, flash data every 30 min"
 ```
 
-and now deploy
+And now deploy.
 
 ```
 git push heroku master
