@@ -358,12 +358,22 @@ public class BootstrapJob extends Job {
 	@Override
 	public void doJob() {
 [...]
+```
 
 And we will also add a legend telling the user that the info will be reloaded.
 
 views/Application/list.html
 
----
+```
+[...]
+<div class="page-header">
+    <h1>
+    &{'event.title'}
+    <small>&{'event.flashData'}</small>
+    </h1>
+</div>
+[...]
+```
 
 And of course, define _event.flashData_ in messages.en and any other locale you support.
 
