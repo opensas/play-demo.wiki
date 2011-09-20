@@ -278,7 +278,7 @@ You should see the following line
 11:40:12,742 INFO  ~ Connected to jdbc:postgresql:play-demo
 ```
 
-### User is a reserved word in postresql
+### First problem: User is a reserved word in postresql
 
 ```
 11:40:18,506 ERROR ~ Unsuccessful: create table User (id int8 not null, accessToken varchar(255), avatarUrl varchar(255), name varchar(255), secret varchar(255), token varchar(255), primary key (id))
@@ -297,8 +297,39 @@ public class User extends Model {
 
 Then restart the app.
 
+### Second Problem: Foreign Key constraint violation when deleting EventType
 
+When executing the BootstrapJob for the first time everything works fine, but the second time you'll see the following error on the console:
 
+```
+11:44:32,433 WARN  ~ SQL Error: 0, SQLState: 23503
+11:44:32,435 ERROR ~ ERROR: update or delete on table "eventtype" violates foreign key constraint "fk403827aa2ebda90" on table "event"
+  Detail: Key (id)=(1) is still referenced from table "event".
+11:44:32,444 ERROR ~ While deleting class models.EventType instances
+javax.persistence.PersistenceException: org.hibernate.exception.ConstraintViolationException: could not execute update query
+```
+
+When it tries to delete the EventTypes, if finds Events associated with them.
+
+Just modify BootstrapJob to delete the Entities in an order that prevents foreign key violation from happening. And at the same time will add some logging.
+
+```
+	@Override
+	public void doJob() {
+		//forces orm to delete first the events
+		Fixtures.delete(Event.class);
+		Fixtures.delete(EventType.class);
+		Fixtures.delete(User.class);
+
+		// just to be sure, now delete all models
+		Fixtures.deleteAllModels();
+		Fixtures.loadModels("data.yml");
+
+		Logger.info("ran BootstrapJob, %s events loaded, %s types loaded", Event.count(), EventType.count());
+	}
+```
+
+Now start the app again and reload the events from the yaml file a couple of times.
 
 ## More info at
 
