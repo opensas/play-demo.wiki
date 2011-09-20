@@ -377,6 +377,8 @@ views/Application/list.html
 
 And of course, define _event.flashData_ in messages.en and any other locale you support.
 
+conf/messages.en
+
 ```
 event.flashData=(demo application, data will be flashed every 30 minutes)
 ```
