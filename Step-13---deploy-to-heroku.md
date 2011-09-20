@@ -247,12 +247,18 @@ GRANT "play-demo-role" TO "play-demo-login";
 GRANT ALL ON DATABASE "play-demo" TO GROUP "play-demo-role";
 ```
 
-Then commant db=mem and modify application.conf to use that database:
+Now you'll have to modify your application.conf to change the database we are using on development and production mode. So comment the db=mem line, add our local database configuration, and set the prod configuration to point to the environment variable SHARED_DATABASE_URL.
+
+Your application.conf file should be like this:
 
 ```
 #   - fs  : for a simple file written database (H2 file stored)
 # db=mem
 [...]
+
+# heroku configuration
+%prod.db=${SHARED_DATABASE_URL}
+
 # local development configuration
 # If you need a full JDBC configuration use the following :
 db.url=jdbc:postgresql:play-demo
@@ -260,6 +266,12 @@ db.driver=org.postgresql.Driver
 db.user=play-demo-login
 db.pass=play-demo-pass
 ```
+
+> See these two articles for more information on configurating your database for heroku
+
+[http://www.touilleur-express.fr/2011/09/19/deployer-play-framework-heroku/](http://www.touilleur-express.fr/2011/09/19/deployer-play-framework-heroku/)
+
+[http://devcenter.heroku.com/articles/database-driven-play-apps](http://devcenter.heroku.com/articles/database-driven-play-apps)
 
 You'll also have to enable sql statements debug on play. Edit application.conf file an uncomment the following line
 
@@ -330,6 +342,80 @@ Just modify BootstrapJob to delete the Entities in an order that prevents foreig
 ```
 
 Now start the app again and reload the events from the yaml file a couple of times.
+
+## Flash info at regular intervals
+
+Our app will be on the cloud running, for everyone to create and update events. We don't want to run out of events, so will schedule a job to recreate data every 30 minutes. It's very easy to do that with play, jue add the _@Every_ annotation to the job.
+
+lib.utils.BootstrapJob
+
+```
+[...]
+@OnApplicationStart
+@Every("30min")
+public class BootstrapJob extends Job {
+
+	@Override
+	public void doJob() {
+[...]
+
+And we will also add a legend telling the user that the info will be reloaded.
+
+views/Application/list.html
+
+```
+[...]
+<div class="page-header">
+    <h1>
+    &{'event.title'}
+    <small>&{'event.flashData'}</small>
+    </h1>
+</div>
+[...]
+```
+
+And of course, define _event.flashData_ in messages.en and any other locale you support.
+
+```
+event.flashData=(demo application, data will be flashed every 30 minutes)
+```
+
+## Commiting your changes and deploying to heroku
+
+> Tip: with the command _git status_ you can see the changed files
+
+```
+git status
+# On branch master
+# Your branch is ahead of 'origin/master' by 11 commits.
+#
+# Changes not staged for commit:
+#   (use "git add <file>..." to update what will be committed)
+#   (use "git checkout -- <file>..." to discard changes in working directory)
+#
+#	modified:   app/lib/jobs/BootstrapJob.java
+#	modified:   app/views/Application/list.html
+#	modified:   app/views/partials/topbar.html
+#	modified:   conf/application.conf
+#	modified:   conf/messages
+#	modified:   conf/messages.en
+#	modified:   conf/messages.es
+```
+
+add every file to the next commit
+
+```
+git add .
+git commit -m "troubleshooted heroku, flash data every 30 min"
+```
+
+and now deploy
+
+```
+git push heroku master
+```
+
+And that's it, now your application is up and running in heroku.
 
 ## More info at
 
