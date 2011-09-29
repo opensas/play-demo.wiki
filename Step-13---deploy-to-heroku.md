@@ -5,6 +5,7 @@ _Purpose: in this step we will see how to deploy you app to heroku's cloud compu
 ```
 cd ~/devel/apps
 git clone git@github.com:opensas/play-demo.git
+cd play-demo
 git checkout origin/13-deploy_to_heroku
 ```
 
