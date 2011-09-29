@@ -7,6 +7,7 @@ Note: you can get the sources of this step with the following commands
 ```
 cd ~/devel/apps
 git clone git@github.com:opensas/play-demo.git
+cd play-demo
 git checkout origin/02-working_with_models
 ```
 
