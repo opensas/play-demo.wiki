@@ -5,6 +5,7 @@ _Purpose: in this step we will see how to build automated tests._
 ```
 cd ~/devel/apps
 git clone git@github.com:opensas/play-demo.git
+cd play-demo
 git checkout origin/12-testing_it_all
 ```
 
