@@ -5,6 +5,7 @@ _Purpose: in this step we will add twitter bootstrap styles to the create and up
 ```
 cd ~/devel/apps
 git clone git@github.com:opensas/play-demo.git
+cd play-demo
 git checkout origin/06-styling_form
 ```
 
