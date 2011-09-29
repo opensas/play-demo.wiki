@@ -5,6 +5,7 @@ _Purpose: in this step we will see how our user can authenticate themselves usin
 ```
 cd ~/devel/apps
 git clone git@github.com:opensas/play-demo.git
+cd play-demo
 git checkout origin/09-authentication
 ```
 
