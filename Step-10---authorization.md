@@ -5,7 +5,7 @@ _Purpose: in this step we will see how to protect pages and allow certain action
 ```
 cd ~/devel/apps
 git clone git@github.com:opensas/play-demo.git
-git checkout origin/13-deploy_to_heroku
+cd play-demo
 git checkout origin/10-authorization
 ```
 
