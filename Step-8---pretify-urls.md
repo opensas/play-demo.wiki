@@ -5,6 +5,7 @@ _Purpose: in this step we will see how play helps us build human readeble and el
 ```
 cd ~/devel/apps
 git clone git@github.com:opensas/play-demo.git
+cd play-demo
 git checkout origin/08-pretify_urls
 ```
 
