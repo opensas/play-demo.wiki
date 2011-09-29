@@ -5,6 +5,7 @@ _Purpose: in this step we will develop add, update and delete actions._
 ```
 cd ~/devel/apps
 git clone git@github.com:opensas/play-demo.git
+cd play-demo
 git checkout origin/05-actions
 ```
 
