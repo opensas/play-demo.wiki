@@ -36,6 +36,8 @@ mostrar la aplicación terminada
 
 12. pruebas unitarias, funcionales y de aceptación (selenium)
 
+13. jugar con la aplicación real
+
 ## 1. descargar e instalar play
 
 ```
@@ -905,3 +907,33 @@ EventDelete.test.html
 	
 #{/selenium}
 ```
+
+## 13. jugar con la aplicación real
+
+bajarse la aplicación de github
+
+```
+cd ~/devel/apps
+git clone git@github.com:opensas/play-demo.git
+cd play-demo
+play-run
+```
+
+y luego probar con
+
+```
+play-test
+```
+
+para traer una rama en particular
+
+```
+git checkout origin/13-deploy_to_heroku
+```
+
+para traer la rama y seguir la rama original
+
+```
+git checkout --track -b 13-deploy_to_heroku origin/13-deploy_to_heroku
+```
+
