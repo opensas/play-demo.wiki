@@ -8,6 +8,8 @@ This project is hosted here, on github, for anyone to study, learn and improve.
 
 Moreover, the demo has been organized in several steps, each with it's own github branch, so that you can follow us in our journey.
 
+This demo was first presented at [Argentina java user group](http://www.jugargentina.org/events/19525611/?eventId=19525611&action=detail), along with [this slide](http://prezi.com/hgddq9a08cpa/playjug/)
+
 ## Prerequisites:
 
 * Be willing to have fun once again developing web applications with java!
