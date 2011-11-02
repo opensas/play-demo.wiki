@@ -11,7 +11,7 @@ git checkout origin/13-deploy_to_heroku
 
 ## Creating an account at heroku
 
-Creating an account at heroku is really easy. Go to [Heroku homepage](http://www.heroku.com) and click on [signup](http://www.heroku.com/signup) to create a new account, enter a valid email address and just follow the instructions you'll be receiving by mail.
+Creating an account at heroku is really easy. Go to [Heroku homepage](http://www.heroku.com) and click on [signup](http://www.heroku.com/signup) to create a new account, enter a valid email address and just follow the instructions you'll receive by mail.
 
 ## Setup heroku command line tools
 
