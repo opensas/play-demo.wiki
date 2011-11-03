@@ -95,7 +95,61 @@ You can go to [https://openshift.redhat.com/app/dashboard](https://openshift.red
 
 ### Deploying your first play app to openshift
 
+Deploying a play app to openshift, it's just a matter of generating the exploded war folder and then push it
+to openshift repo.
+
+So first of all we are going to get rid of several files we want need.
+
+Go to the newly created repo and run:
+
 ```
+cd ~/devel/apps/openshift/playdemo
+rm -fr pom.xml src
+git add -A
+git commit -m "get rid of needless files"
+git push origin
+```
+
+Now we'll just create a dummy application with
+
+```
+cd ~/devel/apps
+play new openshift-test
+```
+
+edit app/views/Application/index.html file and replace the _welcome_ tag with something like _Hello from openshift_.
+
+and issue the following command to generate the war exploded folder to our openshift app's git repo. (adjust folder name accordingly)
+
+```
+cd ~/devel/apps/
+play war openshift-test -o openshift/playdemo/deployments/ROOT.war
+```
+
+Lastly, create a ROOT.wat.dodeploy file to tell jboss to go ahead and deploy our app
+
+```
+touch openshift/playdemo/deployments/ROOT.war.dodeploy
+```
+
+> Evertime you want to force a new deploy, you'll just have to update the contents of the _dodeploy_ and issue a push.
+
+And in once again, add and commit all the changes before pushing to our origin repo.
+
+```
+cd ~/devel/apps/openshift/playdemo
+git add -A
+git commit -m "our first play app on openshift"
+git push origin
+```
+
+> In order to check the logs and see what's goins on in our server on red hat's cloud, open another terminal and issue the following command `rhc-tail-files -l login -p password -a playdemo`.
+
+The first time it will take quite some time to complete the deploy, because git is pushing all play libraries, but further deploys will just push the modified files so it will be much faster.
+
+
+
+
 git push heroku master
 ```
 
