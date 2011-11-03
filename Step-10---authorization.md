@@ -4,7 +4,7 @@ _Purpose: in this step we will see how to protect pages and allow certain action
 
 ```
 cd ~/devel/apps
-git clone git@github.com:opensas/play-demo.git
+git clone git@github.com/opensas/play-demo.git
 cd play-demo
 git checkout origin/10-authorization
 ```
