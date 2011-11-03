@@ -22,7 +22,7 @@ play eclipsify
 
 This will generate the eclipse project, so just start Eclipse, select _File_, _Import_, _Existing Projects into Workspace_, and just point to your app's root directory.
 
-> play framework also comes with an eclipse plugin, just copy it from play's installation directory to eclipse dropins directory, like this:
+> Play framework also comes with an eclipse plugin, just copy it from play's installation directory to eclipse dropins directory, like this:
 
 ```
 cp <play dir>/support/eclipse/org.playframework.playclipse_0.7.0.jar <eclipse dir>/dropins/
