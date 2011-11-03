@@ -21,12 +21,14 @@ Before installing openshift client tools, you'll have to install git and ruby ge
 ```
 sudo apt-get install git ruby rubygems
 ```
+
 and then
 
 ```
 sudo gem install rhc
 ```
 
+> On some distributions the gem installation directory is not automatically added to the path. Find the location of your gems with `gem environment` and add it to you system's PATH environment variable.
 
 ## Setup openshift client tools
 
