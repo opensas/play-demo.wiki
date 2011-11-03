@@ -19,7 +19,7 @@ Creating an account at heroku is really easy. Go to
 Before installing openshift client tools, you'll have to install git and ruby gems. On a debian based linux distribution is as easy as
 
 ```
-sudo apt-get install git ruby rubygems
+sudo apt-get install ruby rubygems ruby-dev
 ```
 
 and then
@@ -29,6 +29,8 @@ sudo gem install rhc
 ```
 
 > On some distributions the gem installation directory is not automatically added to the path. Find the location of your gems with `gem environment` and add it to you system's PATH environment variable. For more details have a look at [this stack overflow question](http://stackoverflow.com/questions/909673/gems-and-ubuntu-9-04) and [this thread](https://www.redhat.com/openshift/forums/express/installing-client-tools) at openshift's forum.
+
+> If you get the error `invalid date format in specification` you'll have to edit json_pure gem's specification file and enter a date like _2011-09-18_. Check [this openshift thread](https://www.redhat.com/openshift/forums/express/error-installing-client-tools-invalid-date-format-in-jsonpure) for more info.
 
 ## Setup openshift client tools
 
