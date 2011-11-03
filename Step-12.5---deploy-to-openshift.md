@@ -134,6 +134,21 @@ touch openshift/playdemo/deployments/ROOT.war.dodeploy
 
 > Evertime you want to force a new deploy, you'll just have to update the contents of the _dodeploy_ and issue a push.
 
+Create the file deployments/ROOT.war/WEB-INF/jboss-web.xml with the following content
+
+```
+<jboss-web>
+ <class-loading java2classloadingcompliance="false">
+ <loader-repository>
+ com.example:archive=unique-archive-name
+ <loader-repository-config>java2ParentDelegation=false</loader-repository-config>
+ </loader-repository>
+</class-loading>
+</jboss-web>
+```
+
+> This file tells jboss to _isolate_ our app from the rest, in order to avoid version mismatches between applications libraries. For more infor check the [deployment section](http://www.playframework.org/documentation/1.2.3/deployment#Deploying) on play documentation.
+
 And in once again, add and commit all the changes before pushing to our origin repo.
 
 ```
