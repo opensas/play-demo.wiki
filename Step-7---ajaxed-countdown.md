@@ -4,7 +4,7 @@ _Purpose: in this step we will add a count down, showing the time remaining for 
 
 ```
 cd ~/devel/apps
-git clone git@github.com:opensas/play-demo.git
+git clone git://github.com/opensas/play-demo.git
 cd play-demo
 git checkout origin/07-ajaxed_countdown
 ```
