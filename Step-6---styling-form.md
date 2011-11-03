@@ -4,7 +4,7 @@ _Purpose: in this step we will add twitter bootstrap styles to the create and up
 
 ```
 cd ~/devel/apps
-git clone git@github.com:opensas/play-demo.git
+git clone git://github.com/opensas/play-demo.git
 cd play-demo
 git checkout origin/06-styling_form
 ```
@@ -371,7 +371,7 @@ views/Application/form.html
 [...]
 ```
 
-> One little detail, tiempicker css didn't get along quite well with twitter bootstrap, so I had to add
+> One little detail, timepicker css didn't get along quite well with twitter bootstrap, so I had to add
 
 ```
 div.ui-datepicker { margin-top: 50px; }
