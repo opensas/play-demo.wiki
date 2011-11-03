@@ -36,6 +36,51 @@ Follow [these instructions](https://www.redhat.com/openshift/kb/kb-e1000/install
 
 ### Creating a domain for your applications
 
+Before actually deplying any app to openshift, you should first create a domain, which will appear in the URL of your apps according to the following scheme:
+
+```
+http://<application name>-<domain-name>.rhcloud.com
+```
+
+So create a domain with the following command:
+
+```
+rhc-create-domain -n my_domain -l my_mail@mail.com -p my_password
+```
+
+> Here you will have to enter the mail ans password you used to register your account at aopenshift, not your email's password.
+
+Openshift will then create a pair of private and public keys as libra_id_rsa and libra_id_rsa.pub at you .ssh directory. It will ask you for a password to access the private key.
+
+```
+Generating OpenShift Express ssh key to /home/sas/.ssh/libra_id_rsa
+Generating public/private rsa key pair.
+Enter passphrase (empty for no passphrase): 
+Enter same passphrase again: 
+Your identification has been saved in /home/sas/.ssh/libra_id_rsa.
+Your public key has been saved in /home/sas/.ssh/libra_id_rsa.pub.
+The key fingerprint is:
+26:86:45:1d:7e:01:81:bd:ac:b6:77:52:0e:0d:1d:23 sas@sas-box
+The key's randomart image is:
++--[ RSA 2048]----+
+|      .+++.      |
+|     ...E o.     |
+|      ...+.o     |
+|     o  +..      |
+|    . o.So       |
+|     .oo. o      |
+|     . . +       |
+|      . o o      |
+|       . o       |
++-----------------+
+Contacting https://openshift.redhat.com
+Creation successful
+```
+
+You can go to [the console](https://openshift.redhat.com/app/dashboard) to see your newly created domain.
+
+### Creating your first app
+
 Enter the following command to create a domain for your applications.
 
 On ubuntu, execute the following commands to add heroku's repository
