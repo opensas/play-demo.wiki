@@ -149,6 +149,8 @@ Create the file deployments/ROOT.war/WEB-INF/jboss-web.xml with the following co
 
 > This file tells jboss to _isolate_ our app from the rest, in order to avoid version mismatches between applications libraries. For more infor check the [deployment section](http://www.playframework.org/documentation/1.2.3/deployment#Deploying) on play documentation.
 
+> If you get the error _Failed to process phase PARSE of deployment "ROOT.war"_, you have to delete the netty library with the following comand `rm deployments/ROOT.war/WEB-INF/lib/netty-3.2.4.Final.jar`. For more info on this subject check [this ticket](https://play.lighthouseapp.com/projects/57987/tickets/1173-play-war-doesnt-deploy-on-jboss-as-702) from lighthouse.
+
 And in once again, add and commit all the changes before pushing to our origin repo.
 
 ```
