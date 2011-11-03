@@ -19,7 +19,7 @@ Creating an account at heroku is really easy. Go to
 Before installing openshift client tools, you'll have to install git and ruby gems. On a debian based linux distribution is as easy as
 
 ```
-sudo apt\-get install ruby rubygems ruby-dev
+sudo apt-get install ruby rubygems ruby-dev
 ```
 
 and then
