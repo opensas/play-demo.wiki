@@ -14,7 +14,7 @@ git checkout origin/12.5-deploy_to_openshift
 Creating an account at heroku is really easy. Go to 
 [openshift express homepage](https://openshift.redhat.com/app/express#) and click on [signup](https://openshift.redhat.com/app/user/new/express) to create a new account, enter a valid email address and just follow the instructions you'll receive by mail.
 
-## Prerequisites
+## Installing openshift client tools
 
 Before installing openshift client tools, you'll have to install git and ruby gems. On a debian based linux distribution is as easy as
 
@@ -28,16 +28,15 @@ and then
 sudo gem install rhc
 ```
 
-> On some distributions the gem installation directory is not automatically added to the path. Find the location of your gems with `gem environment` and add it to you system's PATH environment variable. For more details have a look at [this stack overflow question](http://stackoverflow.com/questions/909673/gems-and-ubuntu-9-04) and [this thread](https://www.redhat.com/openshift/forums/express/installing-client-tools) at openshift's forum.
-
+On some distributions the gem installation directory is not automatically added to the path. Find the location of your gems with `gem environment` and add it to you system's PATH environment variable. For more details have a look at [this stack overflow question](http://stackoverflow.com/questions/909673/gems-and-ubuntu-9-04) and [this thread](https://www.redhat.com/openshift/forums/express/installing-client-tools) at openshift's forum.
 
 > If you get the error `invalid date format in specification` you'll have to edit json\_pure gem's specification file and enter a date like _2011-09-18_. Check [this openshift thread](https://www.redhat.com/openshift/forums/express/error-installing-client-tools-invalid-date-format-in-jsonpure) for more info.
 
-## Setup openshift client tools
+Follow [these instructions](https://www.redhat.com/openshift/kb/kb-e1000/installing-openshift-express-client-tools-on-non-rpm-based-systems) to add openshift tools on windows, mac or linux. You can also see [this video](https://openshift.redhat.com/app/express#).
 
-Follow [these instructions](https://www.redhat.com/openshift/kb/kb-e1000/installing-openshift-express-client-tools-on-non-rpm-based-systems) to add heroku tools on windows, max or linux. You can also see [this video](https://openshift.redhat.com/app/express#).
+### Creating a domain for your applications
 
-### TODO
+Enter the following command to create a domain for your applications.
 
 On ubuntu, execute the following commands to add heroku's repository
 
