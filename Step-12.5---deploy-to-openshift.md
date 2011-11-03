@@ -14,6 +14,20 @@ git checkout origin/12.5-deploy_to_openshift
 Creating an account at heroku is really easy. Go to 
 [openshift express homepage](https://openshift.redhat.com/app/express#) and click on [signup](https://openshift.redhat.com/app/user/new/express) to create a new account, enter a valid email address and just follow the instructions you'll receive by mail.
 
+## Prerequisites
+
+Before installing openshift client tools, you'll have to install git and ruby gems. On a debian based linux distribution is as easy as
+
+```
+sudo apt-get install git ruby rubygems
+```
+and then
+
+```
+sudo gem install rhc
+```
+
+
 ## Setup openshift client tools
 
 Follow [these instructions](https://www.redhat.com/openshift/kb/kb-e1000/installing-openshift-express-client-tools-on-non-rpm-based-systems) to add heroku tools on windows, max or linux. You can also see [this video](https://openshift.redhat.com/app/express#).
