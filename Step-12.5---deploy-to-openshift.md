@@ -84,7 +84,7 @@ You can go to [openshift's console](https://openshift.redhat.com/app/dashboard) 
 Create a directory like ~/devel/apps/openshift and issue the following command:
 
 ```
-rhc-create-app -l sscarano@gmail.com -p redsas -t jbossas-7.0 -a playdemo
+rhc-create-app -l my_mail@mail.com -p my_password -t jbossas-7.0 -a playdemo
 ```
 
 Here we are creating an jboss application named _playdemo_.
