@@ -199,6 +199,46 @@ git push
 
 Now open a browser and navigate to _http://playdemo-playdemo.rhcloud.com/_, you should see the app running.
 
+### Add persistence with mysql
+
+See list of available cartridges
+
+```
+rhc-ctl-app -p redsas -a playdemo -L
+
+List of supported embedded cartridges:
+
+mysql-5.1, phpmyadmin-3.4
+```
+install mysql
+
+```
+rhc-ctl-app -a playdemo -e add-mysql-5.1
+Mysql 5.1 database added.  Please make note of these credentials:
+
+   Root User: admin
+   Root Password: 2VJeSXSc11QL
+   Database Name: playdemo
+
+Connection URL: mysql://127.1.3.1:3306/
+
+You can manage your new Mysql database by also embedding phpmyadmin-3.4.
+```
+
+We'll follow openshift's advice 
+
+```
+rhc-ctl-app -a playdemo -e add-phpmyadmin-3.4
+
+RESULT:
+phpMyAdmin 3.4 added.  Please make note of these credentials:
+   Root User: admin
+   Root Password: 2VJeSXSc11QL
+URL: https://playdemo-playdemo.rhcloud.com/phpmyadmin/
+```
+
+
+
 ## More info at
 
 http://devcenter.heroku.com/articles/play
