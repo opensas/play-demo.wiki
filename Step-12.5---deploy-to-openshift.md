@@ -195,6 +195,8 @@ git commit -m "play demo application deployed to openshift"
 git push
 ```
 
+> In order to let play create the database tables, you'll have to uncomment ```jpa.ddl=update```in the application.conf file
+
 ## More info at
 
 http://devcenter.heroku.com/articles/play
