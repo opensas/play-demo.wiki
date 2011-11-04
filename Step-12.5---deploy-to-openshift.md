@@ -11,8 +11,8 @@ git checkout origin/12.5-deploy_to_openshift
 
 ## Creating an account at openshift
 
-Creating an account at heroku is really easy. Go to 
-[openshift express homepage](https://openshift.redhat.com/app/express#) and click on [signup](https://openshift.redhat.com/app/user/new/express) to create a new account, enter a valid email address and just follow the instructions you'll receive by mail.
+Creating an account at openshift is straightforward. Just go to 
+[openshift express homepage](https://openshift.redhat.com/app/express#) and click on [signup](https://openshift.redhat.com/app/user/new/express) to create a new account, enter a valid email address and follow the instructions you'll receive by mail.
 
 ## Installing openshift client tools
 
@@ -36,19 +36,19 @@ Follow [these instructions](https://www.redhat.com/openshift/kb/kb-e1000/install
 
 ### Creating a domain for your applications
 
-Before actually deplying any app to openshift, you should first create a domain, which will appear in the URL of your apps according to the following scheme:
+Before actually deploying any app to openshift, you should first create a domain, which will appear in the URL of your apps according to the following scheme:
 
 ```
 http://<application name>-<domain-name>.rhcloud.com
 ```
 
-So create a domain with the following command:
+Create a domain with the following command:
 
 ```
 rhc-create-domain -n my_domain -l my_mail@mail.com -p my_password
 ```
 
-> Here you will have to enter the mail ans password you used to register your account at aopenshift, not your email's password.
+> Here you will have to enter the mail and password you used to register your account at openshift, not your email's password.
 
 Openshift will then create a pair of private and public keys as libra_id_rsa and libra_id_rsa.pub at you .ssh directory. It will ask you for a password to access the private key.
 
@@ -87,7 +87,7 @@ Create a directory like ~/devel/apps/openshift and issue the following command:
 rhc-create-app -l my_mail@mail.com -p my_password -t jbossas-7.0 -a playdemo
 ```
 
-Here we are creating an jboss application named _playdemo_.
+Here we are creating a jboss application named _playdemo_.
 
 > We will be asked for our private key password. 
 
@@ -95,31 +95,31 @@ You can go to [https://openshift.redhat.com/app/dashboard](https://openshift.red
 
 ### Deploying your first play app to openshift
 
-Deploying a play app to openshift, it's just a matter of generating the exploded war folder and then push it
-to openshift repo.
+There are two ways to deploy an application to openshift. 
 
-So first of all we are going to get rid of several files we want need.
+You can just edit the files at /src folder and let openshift build the app once you push it.
 
-Go to the newly created repo and run:
+Or you can directly push a compiled war application.
+
+> In fact, deploying any play app to openshift can be as simple as that. Just issue a ```play war application -o <deployments folder>``` against the deployments folder of an openshift repo, add the files to the index, commit and push.
+
+We will just push our application as an exploded war, so we won't be needing the pom.xml file nor the src folder. Go to the newly created repo and run:
 
 ```
 cd ~/devel/apps/openshift/playdemo
 rm -fr pom.xml src
 git add -A
-git commit -m "get rid of needless files"
-git push origin
+git commit -m "get rid of useless application"
 ```
 
-Now we'll just create a dummy application with
+Now we'll just create a dummy application in another directory with
 
 ```
 cd ~/devel/apps
 play new playdemo
 ```
 
-edit app/views/Application/index.html file and replace the _welcome_ tag with something like _Hello from openshift_.
-
-and issue the following command to generate the war exploded folder to our openshift app's git repo. (adjust folder name accordingly)
+Edit app/views/Application/index.html file and replace the _welcome_ tag with something like _Hello from openshift_. Then issue the following command to generate the war exploded folder to our openshift app's git repo. (adjust folder names accordingly)
 
 ```
 cd ~/devel/apps/
@@ -132,9 +132,9 @@ Lastly, create a ROOT.war.dodeploy file to tell jboss to go ahead and deploy our
 touch openshift/playdemo/deployments/ROOT.war.dodeploy
 ```
 
-> Everytime you want to force a new deploy, you'll just have to update the contents of the _dodeploy_ and issue a push.
+> If no file has changed, but you want to force e redeploy, just have update the contents of the _.dodeploy_ file, and issue a push.
 
-Now will commit our changes and push them to openshift to deploy our app.
+Now we'll commit our changes and push them to openshift to deploy our app.
 
 ```
 cd ~/devel/apps/openshift/playdemo
@@ -143,28 +143,88 @@ git commit -m "deploy dummy play application"
 git push origin
 ```
 
-> In order to check the logs and see what's going on in our server on red hat's cloud, open another terminal and issue the following command `rhc-tail-files -l login -p password -a playdemo`.
+> In order to check the logs and see what's going on in our server on red hat's cloud, open another terminal and issue the following command `rhc-tail-files -a playdemo`.
 
-The first time it will take quite some time to complete the deploy, because git is pushing all play libraries, but further deploys will just push the modified files so it will be much faster.
+The first time it will take several minutes to complete the deploy, because git is pushing play libraries, but further deploys will just push the modified files so it will be much faster.
 
 > Currently openshift will not work with a war compiled with JDK 7, so be sure to use a JDK 1.6.x version. Check it with the `java -version` command.
 
 Now you can check that your application is up and running at _http://playdemo-playdemo.rhcloud.com/_.
 
-### Deploying our app to openshift
+### Deploying an app that it is already on a git repo
 
-We could continue working with our app on a directory and then generating the exploded war to the _deployments_ folder of our local openshift repository. But it is more confortable to just move the app to our repo.
+##TODO - checkit
 
-So we will just copy our app from _~/devel/apps/play-demo_ to _~/devel/apps/openshift/playdemo_ folder.
-
-> Don't forget you can fetch the ap with the following commands:
+If you already have your app in a git repo, like in our case, it is easier to configure openshift repo as a remote, and then just push to that repository.
 
 ```
 cd ~/devel/apps
-git clone git://github.com/opensas/play-demo.git
-cd play-demo
+git clone https://github.com/opensas/play-demo.git
+cd play demo
 git checkout origin/12.5-deploy_to_openshift
+
+git remotes add openshift ssh://017fd61e37f5444e96a5279f08b93ca9@playdemo-playdemo.rhcloud.com/~/git/playdemo.git/ 
+git fetch openshift
+git branch -b openshift/master
+rm -fr pom.xml src
+rm .gitignore
+git add -A
+git commit -m "remove useless application"
 ```
+
+Then we'll just merge that repo with ours, to include _deployments_ and _.openshift_ folder in our repo
+
+```
+git checkout master
+git merge openshift/master
+```
+
+edit .gitignore like this
+
+```
+
+target
+
+# Extracted from https://github.com/ulrich/macaron-factory/blob/master/.gitignore
+# Ignore all dotfiles...
+.*
+# except for .gitignore
+!.gitignore
+!.openshift
+
+# Ignore Play! working directory #
+/db
+/eclipse
+/log
+/logs
+/precompiled
+/tmp
+/test-result
+/eclipse
+/server.pid
+
+!deployments
+```
+
+And now, we'll just have to package our app and push it to openshift
+
+
+```
+touch deployments/ROOT.war.dodeploy
+play war -o deployments/ROOT.war --exlude deployments
+git add -A
+git commit -m "my play application deployed to openshift"
+git push openshift
+```
+
+> Notice that this time we push to openshift instead of origin
+
+
+### Deploying our app to openshift
+
+If we have an existing app, we may just move all the apps files to the openshift git repo.
+
+So we will just copy our app from _~/devel/apps/play-demo_ to _~/devel/apps/openshift/playdemo_ folder.
 
 now copy the app to the openshift repository
 
@@ -185,7 +245,6 @@ and edit _conf/application.conf_ file adjust set the name of the app to playdemo
 application.name=playdemo
 ```
 
-
 And now create the war file (notice the --exclude param to avoid entering an infinite loop), commit the files and push to openshift
 
 ```
@@ -195,7 +254,7 @@ git commit -m "play demo application deployed to openshift"
 git push
 ```
 
-> In order to let play create the database tables, you'll have to uncomment ```jpa.ddl=update``` in the application.conf file
+> In order to let play create the database tables, you'll have to uncomment ```jpa.ddl=update``` in the application.conf file.
 
 Now open a browser and navigate to _http://playdemo-playdemo.rhcloud.com/_, you should see the app running.
 
@@ -237,16 +296,12 @@ phpMyAdmin 3.4 added.  Please make note of these credentials:
 URL: https://playdemo-playdemo.rhcloud.com/phpmyadmin/
 ```
 
-
-
 ## More info at
 
-http://devcenter.heroku.com/articles/play
+http://planet.jboss.org/post/let_s_play_on_the_red_hat_cloud_using_the_play_framework_on_openshift_express_with_jboss_as_7
 
-http://toolbelt.herokuapp.com/linux/readme
-
-http://www.jamesward.com/2011/08/29/getting-started-with-play-framework-on-heroku
+http://community.jboss.org/blogs/thomas.heute/2011/06/29/play-framework-on-jboss-as-7
 
 ***
 
-Now we are going to [[Step 14 - deploy to gae]].
+Now we are going to [[Step 13 - deploy to heroku]].
