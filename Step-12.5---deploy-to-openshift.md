@@ -195,7 +195,9 @@ git commit -m "play demo application deployed to openshift"
 git push
 ```
 
-> In order to let play create the database tables, you'll have to uncomment ```jpa.ddl=update```in the application.conf file
+> In order to let play create the database tables, you'll have to uncomment ```jpa.ddl=update``` in the application.conf file
+
+Now open a browser and navigate to _http://playdemo-playdemo.rhcloud.com/_, you should see the app running.
 
 ## More info at
 
