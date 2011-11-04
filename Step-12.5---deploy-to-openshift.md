@@ -114,7 +114,7 @@ Now we'll just create a dummy application with
 
 ```
 cd ~/devel/apps
-play new openshift-test
+play new playdemo
 ```
 
 edit app/views/Application/index.html file and replace the _welcome_ tag with something like _Hello from openshift_.
@@ -123,54 +123,98 @@ and issue the following command to generate the war exploded folder to our opens
 
 ```
 cd ~/devel/apps/
-play war openshift-test -o openshift/playdemo/deployments/ROOT.war
+play war playdemo -o openshift/playdemo/deployments/ROOT.war
 ```
 
-Lastly, create a ROOT.wat.dodeploy file to tell jboss to go ahead and deploy our app
+Lastly, create a ROOT.war.dodeploy file to tell jboss to go ahead and deploy our app
 
 ```
 touch openshift/playdemo/deployments/ROOT.war.dodeploy
 ```
 
-> Evertime you want to force a new deploy, you'll just have to update the contents of the _dodeploy_ and issue a push.
+> Everytime you want to force a new deploy, you'll just have to update the contents of the _dodeploy_ and issue a push.
 
-Create the file deployments/ROOT.war/WEB-INF/jboss-web.xml with the following content
-
-```
-<jboss-web>
- <class-loading java2classloadingcompliance="false">
- <loader-repository>
- com.example:archive=unique-archive-name
- <loader-repository-config>java2ParentDelegation=false</loader-repository-config>
- </loader-repository>
-</class-loading>
-</jboss-web>
-```
-
-> This file tells jboss to _isolate_ our app from the rest, in order to avoid version mismatches between applications libraries. For more infor check the [deployment section](http://www.playframework.org/documentation/1.2.3/deployment#Deploying) on play documentation.
-
-> If you get the error _Failed to process phase PARSE of deployment "ROOT.war"_, you have to delete the netty library with the following comand `rm deployments/ROOT.war/WEB-INF/lib/netty-3.2.4.Final.jar`. For more info on this subject check [this ticket](https://play.lighthouseapp.com/projects/57987/tickets/1173-play-war-doesnt-deploy-on-jboss-as-702) from lighthouse.
-
-And in once again, add and commit all the changes before pushing to our origin repo.
+Now will commit our changes and push them to openshift to deploy our app.
 
 ```
 cd ~/devel/apps/openshift/playdemo
 git add -A
-git commit -m "our first play app on openshift"
+git commit -m "deploy dummy play application"
 git push origin
 ```
 
-> In order to check the logs and see what's goins on in our server on red hat's cloud, open another terminal and issue the following command `rhc-tail-files -l login -p password -a playdemo`.
+> In order to check the logs and see what's going on in our server on red hat's cloud, open another terminal and issue the following command `rhc-tail-files -l login -p password -a playdemo`.
 
 The first time it will take quite some time to complete the deploy, because git is pushing all play libraries, but further deploys will just push the modified files so it will be much faster.
 
+> Currently openshift will not work with a war compiled with JDK 7, so be sure to use a JDK 1.6.x version. Check it with the `java -version` command.
 
+Now you can check that your application is up and running at _http://playdemo-playdemo.rhcloud.com/_.
 
+### Deploying our app to openshift
 
-git push heroku master
+We could continue working with our app on a directory and then generating the exploded war to the _deployments_ folder of our local openshift repository. But it is more confortable to just move the app to our repo.
+
+So we will just copy our app from _~/devel/apps/play-demo_ to _~/devel/apps/openshift/playdemo_ folder.
+
+> Don't forget you can fetch the ap with the following commands:
+
+```
+cd ~/devel/apps
+git clone git://github.com/opensas/play-demo.git
+cd play-demo
+git checkout origin/12.5-deploy_to_openshift
 ```
 
-And that's it, now your application is up and running in heroku.
+now copy the app to the openshift repository
+
+```
+cd ~/devel/apps
+cp -r play-demo/app/ openshift/playdemo/
+cp -r play-demo/conf/ openshift/playdemo/
+cp -r play-demo/jar/ openshift/playdemo/
+cp -r play-demo/lib/ openshift/playdemo/
+cp -r play-demo/modules/ openshift/playdemo/
+cp -r play-demo/public/ openshift/playdemo/
+cp -r play-demo/test/ openshift/playdemo/
+```
+
+and edit _conf/application.conf_ file adjust set the name of the app to playdemo
+
+```
+application.name=playdemo
+```
+
+Edit also _.gitignore_ file to tell git to exclude certain files from commit
+
+```
+target
+# Extracted from https://github.com/ulrich/macaron-factory/blob/master/.gitignore
+# Ignore all dotfiles...
+.*
+# except for .gitignore
+!.gitignore
+
+# Ignore Play! working directory #
+db
+eclipse
+log
+logs
+precompiled
+tmp
+test-result
+eclipse
+server.pid
+```
+
+And now add create the war file (notice the --exclude param to avoid entering an infinite loop), commit the files and push to openshift
+
+```
+play war -o deployments/ROOT.war --exclude deployments
+git add -A
+git commit -m "play demo application deployed to openshift"
+git push
+```
 
 ## More info at
 
