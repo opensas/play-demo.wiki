@@ -185,29 +185,8 @@ and edit _conf/application.conf_ file adjust set the name of the app to playdemo
 application.name=playdemo
 ```
 
-Edit also _.gitignore_ file to tell git to exclude certain files from commit
 
-```
-target
-# Extracted from https://github.com/ulrich/macaron-factory/blob/master/.gitignore
-# Ignore all dotfiles...
-.*
-# except for .gitignore
-!.gitignore
-
-# Ignore Play! working directory #
-db
-eclipse
-log
-logs
-precompiled
-tmp
-test-result
-eclipse
-server.pid
-```
-
-And now add create the war file (notice the --exclude param to avoid entering an infinite loop), commit the files and push to openshift
+And now create the war file (notice the --exclude param to avoid entering an infinite loop), commit the files and push to openshift
 
 ```
 play war -o deployments/ROOT.war --exclude deployments
