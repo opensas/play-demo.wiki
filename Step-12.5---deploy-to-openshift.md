@@ -215,11 +215,11 @@ git push openshift
 
 > Notice that this time we push to openshift instead of origin. Notice also the --exclude param to avoid entering an infinite loop.
 
-> You can read this [article](https://www.redhat.com/openshift/kb/kb-e1006-sync-new-express-git-repo-with-your-own-existing-git-repo) on openshift's knowledge base to more info on synchronizing your own git repo with openshift's one.
+> You can read this [article](https://www.redhat.com/openshift/kb/kb-e1006-sync-new-express-git-repo-with-your-own-existing-git-repo) on openshift's knowledge base to get more info on synchronizing your own git repo with openshift's one.
 
 ### Deploying an existing app to openshift
 
-If we have an existing app, instead of just generating the war file to the _deployments_ folder, it's a good idea to use openshift git repo to manage our sources. So we'll just move all the apps files to the openshift git repo.
+If we have an existing app, instead of just generating the war file to the _deployments_ folder, it's a good idea to use openshift git repo to manage our sources. So we'll just move all the app's files to the openshift git repo.
 
 Copy the app from _~/devel/apps/play-demo_ to _~/devel/apps/openshift/playdemo_ folder.
 
@@ -234,7 +234,7 @@ cp -r play-demo/public/ openshift/playdemo/
 cp -r play-demo/test/ openshift/playdemo/
 ```
 
-> In fact you can copy all your app, the only folfer you should take care not to overwrite are _.git_, _.openshift_ and _deployments_.
+> In fact you can copy all your app, the only folfers you should take care not to overwrite are _.git_, _.openshift_ and _deployments_.
 
 Then edit _conf/application.conf_ file to set the name of the app to playdemo
 
@@ -318,7 +318,7 @@ When an application is deployed as a war file, play automatically sets the frame
 
 > You can also manually specify the framework ID with the `play id` command. Type `play help id` at the command line for more information.
 
-Openshift exposes it's configuration setting environment variables that we will be reading from out _application.conf_ file.
+Openshift exposes it's configuration setting using environment variables that we will be reading from out _application.conf_ file.
 
 > Tip: To get a full list of environment variables, simply add a line in your _.openshift/action_hooks/build_ script that says `export` and push.
 
@@ -332,9 +332,9 @@ In our _conf/application.conf_ file we'll enter the following configuration:
 %war.db.pass=password
 ```
 
-Here we configure the the database host and port by reading the _OPENSHIFT_DB_HOST_ and _OPENSHIFT_DB_PORT_ environment variables.
+Here we configure the database host and port by reading the _OPENSHIFT_DB_HOST_ and _OPENSHIFT_DB_PORT_ environment variables.
 
-> Openshift comes preconfigured with a jboss mysql DataSource. Add the following to your application.conf:
+Alternatively, you can use the mysql datasource proveded by openshift. Add the following to your application.conf:
 
 ```
 # openshift production config - mysql database
@@ -365,9 +365,9 @@ db.user=playdemo
 db.pass=password
 ```
 
-### Keeping your apenshift environment clean and tidy
+### Keeping your openshift environment clean and tidy
 
-An Openshift Express application, by default, comes with a storage quota of 500 MB. This storage includes all libraries, tmp folders, data, git repos, application files (copy of HEAD revision from master branch of git repo), logs and application storage specific to that application.
+Every Openshift Express application, by default, comes with a storage quota of 500 MB. This storage includes all libraries, tmp folders, data, git repos, application files (copy of HEAD revision from master branch of git repo), logs and application storage specific to that application.
 
 > If we were deploying our app as a zipped war file, we would be increasing our git repo size on each push, like it's explained in [this article](https://www.redhat.com/openshift/kb/kb-e1022-quota-for-express-applications), but we are deploying an exploded war file and git is smart enough to only upload changed files.
 
