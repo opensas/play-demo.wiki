@@ -9,12 +9,12 @@ cd play-demo
 git checkout origin/12.5-deploy_to_openshift
 ```
 
-## Creating an account at openshift
+### Creating an account at openshift
 
 Creating an account at openshift is straightforward. Just go to 
 [openshift express homepage](https://openshift.redhat.com/app/express#) and click on [signup](https://openshift.redhat.com/app/user/new/express) to create a new account, enter a valid email address and follow the instructions you'll receive by mail.
 
-## Installing openshift client tools
+### Installing openshift client tools
 
 Before installing openshift client tools, you'll have to install git and ruby gems. On a debian based linux distribution is as easy as
 
@@ -150,8 +150,6 @@ Now you can check that your application is up and running at _http://playdemo-pl
 
 ### Deploying an app that it is already on a git repo
 
-##TODO - checkit
-
 If you already have your app in a git repo, like in our case, it is easier to configure openshift repo as a remote, and then just push to that repository.
 
 Let's first clone the app to a local repository:
@@ -210,7 +208,6 @@ target
 
 And now, we'll just have to package our app and push it to openshift
 
-
 ```
 touch deployments/ROOT.war.dodeploy
 play war -o deployments/ROOT.war --exlude deployments
@@ -268,7 +265,7 @@ Now open a browser and navigate to _http://playdemo-playdemo.rhcloud.com/_, you 
 %war.db.pass=
 ```
 
-You can find more info about H2 configuration parameters at the (H2 documentation page)[http://www.h2database.com/html/features.html#database_url].
+You can find more info about H2 configuration parameters at the [H2 documentation page](http://www.h2database.com/html/features.html#database_url).
 
 ### Add persistence with mysql
 
@@ -349,6 +346,30 @@ db.pass=demo
 ```
 
 ### Summary
+
+On this step we haven't really touched the application code, we just played with the _application.conf_ file and git repo in order to deploy to openshift. 
+
+We saw how to:
+
+1. Register an account at openshift
+
+2. Install client tools
+
+3. Create our own domain at rhcloud
+
+4. Deploy a new play application to openshift
+
+5. Add a remote openshift git repo to our own repo to deploy an existing app
+
+6. Add an existing play application to an openshift repo
+
+7. Work with the in-memory database
+
+8. Configure H2 to persist the database file to openshift's data directory
+
+9. Configure mysql and phpmyadmin cartridges in openshift
+
+10. Configure our play application to use the mysql database at openshift
 
 ## More info at
 
