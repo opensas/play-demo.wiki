@@ -334,6 +334,27 @@ In our _conf/application.conf_ file we'll enter the following configuration:
 
 Here we configure the the database host and port by reading the _OPENSHIFT_DB_HOST_ and _OPENSHIFT_DB_PORT_ environment variables.
 
+> Openshift comes preconfigured with a jboss mysql DataSource. Add the following to your application.conf:
+
+```
+# openshift production config - mysql database
+%war.db=java:jboss/datasources/MysqlDS
+%war.jpa.dialect=org.hibernate.dialect.MySQLDialect
+```
+
+And then you can adjust the user and password editing the file _.openshift/config/standalone.xml_
+
+```
+<datasource jndi-name="java:jboss/datasources/MysqlDS" enabled="${mysql.enabled}" use-java-context="true" pool-name="MysqlDS">
+    <connection-url>jdbc:mysql://${OPENSHIFT_DB_HOST}:${OPENSHIFT_DB_PORT}/${OPENSHIFT_APP_NAME}</connection-url>
+    <driver>mysql</driver>
+    <security>
+      <user-name>playdemo</user-name>
+      <password>password</password>
+    </security>
+</datasource>
+```
+
 > It's advisable to install a local mysql server to troubleshoot any issue you might find. On a debian based linux distro is as easy `sudo apt-get install mysql`. Then you can configure the local database adding these lines to your _application.conf_ file:
 
 ```
