@@ -97,9 +97,9 @@ You can go to [https://openshift.redhat.com/app/dashboard](https://openshift.red
 
 There are two ways to deploy an application to openshift. 
 
-You can just edit the files at /src folder and let openshift build the app once you push it.
+1) You can upload your content in a maven src structure and on git push have the application built and deployed. So you can just edit the files at /src folder and let openshift build the app with the pom.xml file once you push it. 
 
-Or you can directly push a compiled war application.
+2) You can git push prebuilt wars (with the corresponding .dodeploy file for exploded wars) into deployments/, which is what we'll do next. 
 
 > In fact, deploying any play app to openshift can be as simple as that. Just issue a ```play war application -o <deployments folder>``` against the deployments folder of an openshift repo, add the files to the index, commit and push.
 
@@ -122,17 +122,16 @@ play new playdemo
 Edit app/views/Application/index.html file and replace the _welcome_ tag with something like _Hello from openshift_. Then issue the following command to generate the war exploded folder to our openshift app's git repo. (adjust folder names accordingly)
 
 ```
-cd ~/devel/apps/
-play war playdemo -o openshift/playdemo/deployments/ROOT.war
+play war ~/devel/apps/playdemo -o ~/devel/apps/openshift/playdemo/deployments/ROOT.war
 ```
 
-Lastly, create a ROOT.war.dodeploy file to tell jboss to go ahead and deploy our app
+Lastly, create a ROOT.war.dodeploy file to tell jboss to go ahead and deploy our app.
 
 ```
-touch openshift/playdemo/deployments/ROOT.war.dodeploy
+touch ~/devel/apps/openshift/playdemo/deployments/ROOT.war.dodeploy
 ```
 
-> If no file has changed, but you want to force e redeploy, just have update the contents of the _.dodeploy_ file, and issue a push.
+> If no file has changed, but you want to force a redeploy, you just have update the contents of the _.dodeploy_ file and push it to your openshift repo.
 
 Now we'll commit our changes and push them to openshift to deploy our app.
 
@@ -157,12 +156,18 @@ Now you can check that your application is up and running at _http://playdemo-pl
 
 If you already have your app in a git repo, like in our case, it is easier to configure openshift repo as a remote, and then just push to that repository.
 
+Let's first clone the app to a local repository:
+
 ```
 cd ~/devel/apps
 git clone https://github.com/opensas/play-demo.git
 cd play demo
 git checkout origin/12.5-deploy_to_openshift
+```
 
+Now we'll add our openshit repo as a remote
+
+```
 git remotes add openshift ssh://017fd61e37f5444e96a5279f08b93ca9@playdemo-playdemo.rhcloud.com/~/git/playdemo.git/ 
 git fetch openshift
 git branch -b openshift/master
@@ -172,17 +177,16 @@ git add -A
 git commit -m "remove useless application"
 ```
 
-Then we'll just merge that repo with ours, to include _deployments_ and _.openshift_ folder in our repo
+Then we'll just merge that repo with ours, to include _deployments_ and _.openshift_ folder in our repo.
 
 ```
 git checkout master
 git merge openshift/master
 ```
 
-edit .gitignore like this
+> You can also set a .gitignore file to avoid committing unnecesary files to your repo. Take this file as an example:
 
 ```
-
 target
 
 # Extracted from https://github.com/ulrich/macaron-factory/blob/master/.gitignore
@@ -217,16 +221,13 @@ git commit -m "my play application deployed to openshift"
 git push openshift
 ```
 
-> Notice that this time we push to openshift instead of origin
+> Notice that this time we push to openshift instead of origin. Notice also the --exclude param to avoid entering an infinite loop.
 
+### Deploying an existing app to openshift
 
-### Deploying our app to openshift
+If we have an existing app, instead of just generating the war file to the _deployments_ folder, it's a good idea to use openshift git repo to manage our sources. So we'll just move all the apps files to the openshift git repo.
 
-If we have an existing app, we may just move all the apps files to the openshift git repo.
-
-So we will just copy our app from _~/devel/apps/play-demo_ to _~/devel/apps/openshift/playdemo_ folder.
-
-now copy the app to the openshift repository
+Copy the app from _~/devel/apps/play-demo_ to _~/devel/apps/openshift/playdemo_ folder.
 
 ```
 cd ~/devel/apps
@@ -239,7 +240,9 @@ cp -r play-demo/public/ openshift/playdemo/
 cp -r play-demo/test/ openshift/playdemo/
 ```
 
-and edit _conf/application.conf_ file adjust set the name of the app to playdemo
+> In fact you can copy all your app, the only folfer you should take care not to overwrite are _.git_, _.openshift_ and _deployments_.
+
+Then edit _conf/application.conf_ file adjust set the name of the app to playdemo
 
 ```
 application.name=playdemo
@@ -254,29 +257,30 @@ git commit -m "play demo application deployed to openshift"
 git push
 ```
 
-> In order to let play create the database tables, you'll have to uncomment ```jpa.ddl=update``` in the application.conf file.
+> In order to let play create the database tables, you'll have to uncomment `jpa.ddl=update` in the application.conf file.
 
 Now open a browser and navigate to _http://playdemo-playdemo.rhcloud.com/_, you should see the app running.
 
 ### Add persistence with mysql
 
-See list of available cartridges
+Openshift provides us with several services (cartridges) we can use. To see the list of available cartridges issue the following command:
 
 ```
-rhc-ctl-app -p redsas -a playdemo -L
+rhc-ctl-app -a playdemo -L
 
 List of supported embedded cartridges:
 
 mysql-5.1, phpmyadmin-3.4
 ```
-install mysql
+
+Let's install _mysql-5.1_ cartridge.
 
 ```
 rhc-ctl-app -a playdemo -e add-mysql-5.1
 Mysql 5.1 database added.  Please make note of these credentials:
 
    Root User: admin
-   Root Password: 2VJeSXSc11QL
+   Root Password: xxxx(2VJeSXSc11QL)
    Database Name: playdemo
 
 Connection URL: mysql://127.1.3.1:3306/
@@ -284,7 +288,7 @@ Connection URL: mysql://127.1.3.1:3306/
 You can manage your new Mysql database by also embedding phpmyadmin-3.4.
 ```
 
-We'll follow openshift's advice 
+Openshift is telling us that phpmyadmin cartridge is also available, so we'll follow his advice.
 
 ```
 rhc-ctl-app -a playdemo -e add-phpmyadmin-3.4
@@ -292,8 +296,47 @@ rhc-ctl-app -a playdemo -e add-phpmyadmin-3.4
 RESULT:
 phpMyAdmin 3.4 added.  Please make note of these credentials:
    Root User: admin
-   Root Password: 2VJeSXSc11QL
+   Root Password: xxxx (2VJeSXSc11QL)
 URL: https://playdemo-playdemo.rhcloud.com/phpmyadmin/
+```
+
+Just open a browser and go to _https://playdemo-playdemo.rhcloud.com/phpmyadmin/_, then login as admin with the passwrod generated by openshift. It is a good idea to create another user with limited privileges. We'll create a _playdemo_ user with _select, insert, update, delete, create, index_ and _drop_ permissions on database playdemo.
+
+Now we will configure our application to use openshift's mysql database when it is running on the cloud.
+
+
+### Configure our application to use openshift's mysql database
+
+Play framework allows you to specify different configurations for differente deployment enviroments. To specify a particular configuration you use a different [framework ID](www.playframework.org/documentation/1.2.3/ids).
+
+When an application is deployed as a war file, play automatically set the framework ID to _war_ when it is being executed.
+
+> You can also manually specify the framework ID with the `play id` command. Type `play help id` at the command line for more information.
+
+Openshift exposes it's configuration setting environment variables that we will be reading from out _application.conf_ file.
+
+> Tip: To get a full list of environment variables, simply add a line in your _.openshift/action_hooks/build_ script that says `export` and push.
+
+In our _conf/application.conf_ file we'll enter the following configuration:
+
+```
+# openshift production config
+%war.db.url=jdbc:mysql://${OPENSHIFT_DB_HOST}:${OPENSHIFT_DB_PORT}/play
+%war.db.driver=com.mysql.jdbc.Driver
+%war.db.user=play-demo
+%war.db.pass=demo
+```
+
+Here we configure the the database host and port by reading the _OPENSHIFT_DB_HOST_ and _OPENSHIFT_DB_PORT_ environment variables.
+
+> It's advisable to install a local mysql server, to troubleshoot any issue you might find. On a debian based linux distro is as easy `sudo apt-get install mysql`. Then you can configure the local database adding these lines to your _application.conf_ file:
+
+```
+# development config
+db.url=jdbc:mysql://localhost:3306/play
+db.driver=com.mysql.jdbc.Driver
+db.user=play-demo
+db.pass=demo
 ```
 
 ## More info at
@@ -301,6 +344,10 @@ URL: https://playdemo-playdemo.rhcloud.com/phpmyadmin/
 http://planet.jboss.org/post/let_s_play_on_the_red_hat_cloud_using_the_play_framework_on_openshift_express_with_jboss_as_7
 
 http://community.jboss.org/blogs/thomas.heute/2011/06/29/play-framework-on-jboss-as-7
+
+https://www.redhat.com/openshift/
+
+https://github.com/openshift/redmine-openshift-quickstart
 
 ***
 
