@@ -381,6 +381,8 @@ https://www.redhat.com/openshift/
 
 https://github.com/openshift/redmine-openshift-quickstart
 
+https://www.redhat.com/openshift/kb/kb-e1022-quota-for-express-applications
+
 ***
 
 Now we are going to [[Step 13 - deploy to heroku]].
