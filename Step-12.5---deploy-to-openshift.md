@@ -218,7 +218,7 @@ git push openshift
 
 > Notice that this time we push to openshift instead of origin. Notice also the --exclude param to avoid entering an infinite loop.
 
-> More info on synchronizing your own repo with openshift repo at this (article)[https://www.redhat.com/openshift/kb/kb-e1006-sync-new-express-git-repo-with-your-own-existing-git-repo].
+> More info on synchronizing your own repo with openshift repo at this [article](https://www.redhat.com/openshift/kb/kb-e1006-sync-new-express-git-repo-with-your-own-existing-git-repo).
 
 ### Deploying an existing app to openshift
 
