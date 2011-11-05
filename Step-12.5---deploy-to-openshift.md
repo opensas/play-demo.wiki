@@ -312,7 +312,6 @@ Just open a browser and go to _https://playdemo-playdemo.rhcloud.com/phpmyadmin/
 
 Now we will configure our application to use openshift's mysql database when it is running on the cloud.
 
-
 ### Configure our application to use openshift's mysql database
 
 Play framework allows you to specify different configurations for differente deployment enviroments. To specify a particular configuration you use a different [framework ID](www.playframework.org/documentation/1.2.3/ids).
@@ -345,6 +344,25 @@ db.url=jdbc:mysql://localhost:3306/play
 db.driver=com.mysql.jdbc.Driver
 db.user=play-demo
 db.pass=demo
+```
+
+### Keeping your apenshift environment clean and tidy
+
+An Openshift Express application, by default, comes with a storage quota of 500 MB. This storage includes all libraries, tmp storage, data, git repos, application files (copy of HEAD revision from master branch of git repo), logs and application storage specific to that application.
+
+> If we were deploying our app as a zipped war file, we would be increasing our git repo size on each push, like it's explained in [this article](https://www.redhat.com/openshift/kb/kb-e1022-quota-for-express-applications), but we are deploying an exploded war file and git is smart enough to only upload changed files.
+
+In order to find out how your storage quota is being used, you can dowload a snapshot of your whole application with the following command:
+
+```
+rhc-snapshot -a playdemo
+```
+
+You will soon find out that jboss keeps a copy of every deployment in _jbossas-7.0/standalone/tmp/vfs_ folder, so it's wise to clean it on each deploy. To do that, just add the following command to the _.openshift/action_hooks/build_ file
+
+```
+# do some clean up
+rm -fr $OPENSHIFT_APP_DIR/jbossas-7.0/standalone/tmp/vfs/*
 ```
 
 ### Summary
