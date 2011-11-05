@@ -89,8 +89,6 @@ rhc-create-app -l my_mail@mail.com -p my_password -t jbossas-7.0 -a playdemo
 
 Here we are creating a jboss application named _playdemo_.
 
-> We will be asked for our private key password. 
-
 You can go to [https://openshift.redhat.com/app/dashboard](https://openshift.redhat.com/app/dashboard) to see your brand new app. You can even see it running at [http://playdemo-playdemo.rhcloud.com/](http://playdemo-playdemo.rhcloud.com/). Openshift has also created and cloned a git repository for us. 
 
 ### Deploying your first play app to openshift
@@ -351,10 +349,6 @@ db.pass=demo
 ```
 
 ### Summary
-
-
-
-
 
 ## More info at
 
