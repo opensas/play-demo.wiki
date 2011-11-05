@@ -20,11 +20,6 @@ Before installing openshift client tools, you'll have to install git and ruby ge
 
 ```
 sudo apt-get install ruby rubygems ruby-dev
-```
-
-and then
-
-```
 sudo gem install rhc
 ```
 
@@ -45,7 +40,7 @@ http://<application name>-<domain-name>.rhcloud.com
 Create a domain with the following command:
 
 ```
-rhc-create-domain -n my_domain -l my_mail@mail.com -p my_password
+rhc-create-domain -n playdemo -l my_mail@mail.com -p my_password
 ```
 
 > Here you will have to enter the mail and password you used to register your account at openshift, not your email's password.
@@ -91,11 +86,12 @@ Here we are creating a jboss application named _playdemo_.
 
 You can go to [https://openshift.redhat.com/app/dashboard](https://openshift.redhat.com/app/dashboard) to see your brand new app. You can even see it running at [http://playdemo-playdemo.rhcloud.com/](http://playdemo-playdemo.rhcloud.com/). Openshift has also created and cloned a git repository for us. 
 
+
 ### Deploying your first play app to openshift
 
 There are two ways to deploy an application to openshift. 
 
-1) You can upload your content in a maven src structure and on git push have the application built and deployed. So you can just edit the files at /src folder and let openshift build the app with the pom.xml file once you push it. 
+1) You can upload your content in a maven src structure and on every git push have the application built and deployed. So you can just edit the files at /src folder and let openshift build the app with the pom.xml file once you push it. 
 
 2) You can git push prebuilt wars (with the corresponding .dodeploy file for exploded wars) into deployments/, which is what we'll do next. 
 
@@ -146,18 +142,19 @@ The first time it will take several minutes to complete the deploy, because git 
 
 > Currently openshift will not work with a war compiled with JDK 7, so be sure to use a JDK 1.6.x version. Check it with the `java -version` command.
 
-Now you can check that your application is up and running at _http://playdemo-playdemo.rhcloud.com/_.
+Now you can check that your application is up and running at [http://playdemo-playdemo.rhcloud.com/](http://playdemo-playdemo.rhcloud.com/)
+
 
 ### Deploying an app that it is already on a git repo
 
 If you already have your app in a git repo, like in our case, it is easier to configure openshift repo as a remote, and then just push to that repository.
 
-Let's first clone the app to a local repository:
+Let's first create a local repo by cloning the demo application:
 
 ```
 cd ~/devel/apps
 git clone https://github.com/opensas/play-demo.git
-cd play demo
+cd play-demo
 git checkout origin/12.5-deploy_to_openshift
 ```
 
@@ -239,13 +236,13 @@ cp -r play-demo/test/ openshift/playdemo/
 
 > In fact you can copy all your app, the only folfer you should take care not to overwrite are _.git_, _.openshift_ and _deployments_.
 
-Then edit _conf/application.conf_ file adjust set the name of the app to playdemo
+Then edit _conf/application.conf_ file to set the name of the app to playdemo
 
 ```
 application.name=playdemo
 ```
 
-And now create the war file (notice the --exclude param to avoid entering an infinite loop), commit the files and push to openshift
+And now create the war file, commit the files and push to openshift
 
 ```
 play war -o deployments/ROOT.war --exclude deployments
@@ -256,7 +253,7 @@ git push
 
 > In order to let play create the database tables, you'll have to uncomment `jpa.ddl=update` in the application.conf file.
 
-Now open a browser and navigate to _http://playdemo-playdemo.rhcloud.com/_, you should see the app running.
+Now open a browser and navigate to [http://playdemo-playdemo.rhcloud.com](http://playdemo-playdemo.rhcloud.com), you should see the app running.
 
 > Tip: right now we are using the in-memory H2 database, which will be reinitialized after each deploy. We can tell play to save it to a file in the openshift's data directory (which is persisted between pushes) with the following configuration:
 
@@ -269,7 +266,8 @@ Now open a browser and navigate to _http://playdemo-playdemo.rhcloud.com/_, you 
 
 You can find more info about H2 configuration parameters at the [H2 documentation page](http://www.h2database.com/html/features.html#database_url).
 
-### Add persistence with mysql
+
+### Persist data to a mysql database
 
 Openshift provides us with several services (cartridges) we can use. To see the list of available cartridges issue the following command:
 
@@ -288,7 +286,7 @@ rhc-ctl-app -a playdemo -e add-mysql-5.1
 Mysql 5.1 database added.  Please make note of these credentials:
 
    Root User: admin
-   Root Password: xxxx(2VJeSXSc11QL)
+   Root Password: xxxx
    Database Name: playdemo
 
 Connection URL: mysql://127.1.3.1:3306/
@@ -304,17 +302,17 @@ rhc-ctl-app -a playdemo -e add-phpmyadmin-3.4
 RESULT:
 phpMyAdmin 3.4 added.  Please make note of these credentials:
    Root User: admin
-   Root Password: xxxx (2VJeSXSc11QL)
+   Root Password: xxxx
 URL: https://playdemo-playdemo.rhcloud.com/phpmyadmin/
 ```
 
-Just open a browser and go to _https://playdemo-playdemo.rhcloud.com/phpmyadmin/_, then login as admin with the password generated by openshift. It is a good idea to create another user with limited privileges. We'll create a _playdemo_ user with _select, insert, update, delete, create, index_ and _drop_ permissions on database _playdemo_.
+Open a browser and go to _https://playdemo-playdemo.rhcloud.com/phpmyadmin/_, then login as admin with the password generated by openshift. It is a good idea to create another user with limited privileges. We'll create a _playdemo_ user with _select, insert, update, delete, create, index_ and _drop_ permissions on database _playdemo_.
 
 Now we will configure our application to use openshift's mysql database when it is running on the cloud.
 
 ### Configure our application to use openshift's mysql database
 
-Play framework allows you to specify different configurations for differente deployment enviroments. To specify a particular configuration you use a different [framework ID](www.playframework.org/documentation/1.2.3/ids).
+Play framework allows you to specify different configurations for different deployment environments. To specify a particular configuration you use a different [framework ID](www.playframework.org/documentation/1.2.3/ids).
 
 When an application is deployed as a war file, play automatically sets the framework ID to _war_ when it is being executed.
 
@@ -331,7 +329,7 @@ In our _conf/application.conf_ file we'll enter the following configuration:
 %war.db.url=jdbc:mysql://${OPENSHIFT_DB_HOST}:${OPENSHIFT_DB_PORT}/playdemo
 %war.db.driver=com.mysql.jdbc.Driver
 %war.db.user=playdemo
-%war.db.pass=demo
+%war.db.pass=password
 ```
 
 Here we configure the the database host and port by reading the _OPENSHIFT_DB_HOST_ and _OPENSHIFT_DB_PORT_ environment variables.
@@ -342,13 +340,13 @@ Here we configure the the database host and port by reading the _OPENSHIFT_DB_HO
 # development config
 db.url=jdbc:mysql://localhost:3306/play
 db.driver=com.mysql.jdbc.Driver
-db.user=play-demo
-db.pass=demo
+db.user=playdemo
+db.pass=password
 ```
 
 ### Keeping your apenshift environment clean and tidy
 
-An Openshift Express application, by default, comes with a storage quota of 500 MB. This storage includes all libraries, tmp storage, data, git repos, application files (copy of HEAD revision from master branch of git repo), logs and application storage specific to that application.
+An Openshift Express application, by default, comes with a storage quota of 500 MB. This storage includes all libraries, tmp folders, data, git repos, application files (copy of HEAD revision from master branch of git repo), logs and application storage specific to that application.
 
 > If we were deploying our app as a zipped war file, we would be increasing our git repo size on each push, like it's explained in [this article](https://www.redhat.com/openshift/kb/kb-e1022-quota-for-express-applications), but we are deploying an exploded war file and git is smart enough to only upload changed files.
 
@@ -358,7 +356,7 @@ In order to find out how your storage quota is being used, you can dowload a sna
 rhc-snapshot -a playdemo
 ```
 
-You will soon find out that jboss keeps a copy of every deployment in _jbossas-7.0/standalone/tmp/vfs_ folder, so it's wise to clean it on each deploy. To do that, just add the following command to the _.openshift/action_hooks/build_ file
+You will soon find out that jboss keeps a copy of every deployment in _jbossas-7.0/standalone/tmp/vfs_ folder, so it's wise to clean it on each deploy. To do that, just add the following command to the _.openshift/action_hooks/build_ file.
 
 ```
 # do some clean up
@@ -390,6 +388,8 @@ We saw how to:
 9. Configure mysql and phpmyadmin cartridges in openshift
 
 10. Configure our play application to use the mysql database at openshift
+
+11. Create a script to clean tmp folders on each deploy
 
 ## More info at
 
