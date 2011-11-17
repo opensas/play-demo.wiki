@@ -29,7 +29,7 @@ On some distributions the gem installation directory is not automatically added 
 
 Follow [these instructions](https://www.redhat.com/openshift/kb/kb-e1000/installing-openshift-express-client-tools-on-non-rpm-based-systems) to add openshift tools on windows, mac or linux. You can also see [this video](https://openshift.redhat.com/app/express#).
 
-> Keeping your rhc gem uptodate: so see the currently installed version of the rhc gem, issue `gem list rhc`. To see the latest version available run `gem list -r rhc`. To update it run `gem update rhc`. Finally, to get rid of older version you can run `gem cleanup`.
+> Keeping your rhc gem up to date: to see the currently installed version of the rhc gem, issue `gem list rhc`. To see the latest version available run `gem list -r rhc`. To update it run `gem update rhc`. Finally, to get rid of older versions you can run `gem cleanup`.
 
 ### Creating a domain for your applications
 
