@@ -71,6 +71,10 @@ In this step we will see how to prepare your application to support different la
 
 We will see how to build automated tests.
 
+[[Step 12.5 - deploy to openshift]]
+
+Deploying our app to openfhit, Red Hat's cloud computing PaaS platform.
+
 [[Step 13 - deploy to heroku]]
 
 Deploying our app to heroku's cloud computing platform.
