@@ -11,6 +11,8 @@ git checkout origin/12.5-deploy_to_openshift
 
 ### Creating an account at openshift
 
+> Consider voting for [Play framework native support on openshift](https://www.redhat.com/openshift/community/content/native-support-for-play-framework-application).
+
 Creating an account at openshift is straightforward. Just go to 
 [openshift express homepage](https://openshift.redhat.com/app/express#) and click on [signup](https://openshift.redhat.com/app/user/new/express) to create a new account, enter a valid email address and follow the instructions you'll receive by mail.
 
