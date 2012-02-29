@@ -320,12 +320,20 @@ In recent versions openshift added support for port forwarding. This will let us
 rhc-port-forward -a my_app -p my_pass
 Checking available ports...
 
-Binding httpd -> 127.23.130.2:8080...
-Binding java -> 127.23.130.1:8080...
-Binding mysqld -> 127.23.130.1:3306...
+Binding httpd -> 127.1.23.130.2:8080...
+Binding java -> 127.1.23.130.1:8080...
+Binding mysqld -> 127.1.23.130.1:3306...
+
+Use ctl + c to stop
 ```
 
-Then you can connect using that ip, or you can run mysql console with `mysql –uadmin –p –h 127.1.23.130`
+Then you can connect using that ip, or you can run mysql console with `mysql –uadmin –p –h 127.1.23.130`. You can for example upload a large backup with the following command:
+
+```
+mysql -uadmin -p -h 127.1.23.130 < really_laaarge_backup.sql
+```
+
+When you're done just press ctrl+c to stop port forwarding.
 
 If you are a hardcore guy, you can also open a ssh and get your hands dirty working directly with the mysql console. Run `rhc-info -l my_mail@mail.com -p my_password` and copy the xxxxxxxxxxxxx@my_app-my_domain.rhcloud.com. Then run `ssh xxxxxxxxxxxxx@my_app-my_domain.rhcloud.com` and you'll be working directly at your remote workstation on openshift. There you can access the mysql command with `mysql -h $OPENSHIFT_DB_HOST -P $OPENSHIFT_DB_PORT -u $OPENSHIFT_DB_USERNAME --password="$OPENSHIFT_DB_PASSWORD"`.
 
