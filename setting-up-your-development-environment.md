@@ -41,7 +41,7 @@ ln -s opt/jdk1.7.0/ jdk
 ln -s jdk/jre/ jre
 ```
 
-then edit you _.profile_ file adding the following lines at the end of the file
+then edit you _.profile_ file (for example with vim ```vim ~/.profile```) adding the following lines at the end of the file
 
 ```
 export JAVA_HOME="$HOME/devel/jre"
