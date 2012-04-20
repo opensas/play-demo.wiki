@@ -18,10 +18,11 @@ Creating an account at openshift is straightforward. Just go to
 
 ### Installing openshift client tools
 
-Before installing openshift client tools, you'll have to install git and ruby gems. On a debian based linux distribution is as easy as:
+Before installing openshift client tools, you'll have to install git and ruby gems. You'll also have to install the rake gem. On a debian based linux distribution is as easy as:
 
 ```
 sudo apt-get install ruby rubygems ruby-dev
+sudo gem install rake
 sudo gem install rhc
 ```
 
