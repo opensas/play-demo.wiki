@@ -24,6 +24,7 @@ Before installing openshift client tools, you'll have to install git and ruby ge
 sudo apt-get install ruby rubygems ruby-dev
 sudo gem install rake
 sudo gem install rhc
+rhc setup
 ```
 
 On some distributions the gem installation directory is not automatically added to the path. Find the location of your gems with `gem environment` and add it to you system's PATH environment variable. For more details have a look at [this stack overflow question](http://stackoverflow.com/questions/909673/gems-and-ubuntu-9-04) and [this thread](https://www.redhat.com/openshift/forums/express/installing-client-tools) at openshift's forum.
@@ -45,7 +46,7 @@ http://<application name>-<domain-name>.rhcloud.com
 Create a domain with the following command:
 
 ```
-rhc-create-domain -n playdemo -l my_mail@mail.com -p my_password
+rhc domain create -n playdemo
 ```
 
 > Here you will have to enter the mail and password you used to register your account at openshift, not your email's password.
@@ -84,7 +85,7 @@ You can go to [openshift's console](https://openshift.redhat.com/app/dashboard) 
 Create a directory like ~/devel/apps/openshift and issue the following command:
 
 ```
-rhc-create-app -l my_mail@mail.com -p my_password -t jbossas-7.0 -a playdemo
+rhc app create -t jbossas-7 -a playdemo
 ```
 
 Here we are creating a jboss application named _playdemo_.
