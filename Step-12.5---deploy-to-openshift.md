@@ -164,7 +164,7 @@ cd play-demo
 git checkout origin/12.5-deploy_to_openshift
 ```
 
-Now we'll add our openshit repo as a remote
+Now we'll add our openshift repo as a remote
 
 ```
 git remotes add openshift ssh://017fd61e37f5444e96a5279f08b93ca9@playdemo-playdemo.rhcloud.com/~/git/playdemo.git/ 
